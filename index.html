@@ -1,0 +1,3732 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>The Haunted Birthday Mystery 🕯️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Creepster&family=Reenie+Beanie&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --orange: #ff8a3d;
+        --ghost: #eae6ff;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      *,
+      *::before,
+      *::after {
+        cursor: none !important;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        background: #07040f;
+        color: var(--ghost);
+        font-family: "Baloo 2", system-ui, sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+      }
+      button {
+        font-family: inherit;
+        border: 0;
+        background: none;
+        color: inherit;
+      }
+      input {
+        font-family: inherit;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes flick {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        6% {
+          opacity: 0.45;
+        }
+        8% {
+          opacity: 1;
+        }
+        42% {
+          opacity: 0.9;
+        }
+        46% {
+          opacity: 0.35;
+        }
+        49% {
+          opacity: 1;
+        }
+      }
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes batfly {
+        0% {
+          transform: translate(-12vw, 0);
+        }
+        25% {
+          transform: translate(25vw, -7vh);
+        }
+        50% {
+          transform: translate(55vw, 5vh);
+        }
+        75% {
+          transform: translate(85vw, -9vh);
+        }
+        100% {
+          transform: translate(115vw, 0);
+        }
+      }
+      @keyframes drift {
+        from {
+          transform: translateX(-8%);
+        }
+        to {
+          transform: translateX(8%);
+        }
+      }
+      @keyframes ghostf {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(-5deg);
+        }
+        50% {
+          transform: translate(34px, -26px) rotate(5deg);
+        }
+      }
+      @keyframes dangle {
+        0%,
+        100% {
+          transform: rotate(-9deg);
+        }
+        50% {
+          transform: rotate(9deg);
+        }
+      }
+      @keyframes blinkeye {
+        0%,
+        92%,
+        100% {
+          transform: scaleY(1);
+        }
+        96% {
+          transform: scaleY(0.1);
+        }
+      }
+      @keyframes glowp {
+        0%,
+        100% {
+          box-shadow:
+            0 0 12px 2px rgba(255, 138, 61, 0.5),
+            inset 0 0 18px rgba(0, 0, 0, 0.6);
+        }
+        50% {
+          box-shadow:
+            0 0 26px 8px rgba(255, 138, 61, 0.95),
+            inset 0 0 18px rgba(0, 0, 0, 0.6);
+        }
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-9px);
+        }
+        40% {
+          transform: translateX(8px);
+        }
+        60% {
+          transform: translateX(-6px);
+        }
+        80% {
+          transform: translateX(5px);
+        }
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.6);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes flame {
+        from {
+          transform: scale(1) rotate(-4deg);
+        }
+        to {
+          transform: scale(0.86, 1.14) rotate(4deg);
+        }
+      }
+      @keyframes rise {
+        to {
+          transform: translateY(-125vh) rotate(8deg);
+        }
+      }
+      @keyframes paint {
+        from {
+          opacity: 0;
+          transform: scale(1.7) translateY(-8px);
+          filter: blur(3px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+      @keyframes dripgrow {
+        to {
+          height: var(--len);
+        }
+      }
+      @keyframes certin {
+        from {
+          transform: scale(0.3) rotate(-14deg);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1) rotate(0);
+          opacity: 1;
+        }
+      }
+      @keyframes walkin {
+        0% {
+          transform: translateX(-120vw);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+      @keyframes sway2 {
+        0%,
+        100% {
+          transform: rotate(-3deg);
+        }
+        50% {
+          transform: rotate(3deg);
+        }
+      }
+      @keyframes poofA {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+          filter: blur(0);
+        }
+        100% {
+          transform: scale(1.8);
+          opacity: 0;
+          filter: blur(14px);
+        }
+      }
+      @keyframes dance {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-8deg);
+        }
+        50% {
+          transform: translateY(-22px) rotate(8deg);
+        }
+      }
+      @keyframes zap {
+        0% {
+          opacity: 0;
+        }
+        8% {
+          opacity: 0.85;
+        }
+        16% {
+          opacity: 0.1;
+        }
+        26% {
+          opacity: 0.7;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes pend {
+        0%,
+        100% {
+          transform: rotate(-14deg);
+        }
+        50% {
+          transform: rotate(14deg);
+        }
+      }
+      @keyframes twk {
+        0%,
+        100% {
+          opacity: 0.25;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @keyframes dustf {
+        from {
+          transform: translate(0, 0);
+        }
+        to {
+          transform: translate(30px, -60px);
+        }
+      }
+      @keyframes noteup {
+        0% {
+          transform: translateY(0);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-140px);
+          opacity: 0;
+        }
+      }
+      @keyframes shk {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        20% {
+          transform: translate(-8px, 6px);
+        }
+        40% {
+          transform: translate(7px, -7px);
+        }
+        60% {
+          transform: translate(-6px, -5px);
+        }
+        80% {
+          transform: translate(5px, 7px);
+        }
+      }
+      @keyframes fdrop {
+        0% {
+          transform: translateY(0) scaleY(1);
+        }
+        60% {
+          transform: translateY(var(--fy)) scaleY(1.8);
+        }
+        100% {
+          transform: translateY(var(--fy)) scaleY(1);
+          opacity: 0;
+        }
+      }
+      @keyframes cakeglow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 14px #ffb347);
+        }
+        50% {
+          filter: drop-shadow(0 0 34px #ff5fa8);
+        }
+      }
+      @keyframes zoomf {
+        from {
+          transform: scale(0.2);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1.15);
+          opacity: 1;
+        }
+      }
+      @keyframes riseup {
+        from {
+          transform: translateY(100%);
+        }
+        to {
+          transform: translateY(6%);
+        }
+      }
+      @keyframes jit2 {
+        0% {
+          transform: translate(0, 0);
+        }
+        25% {
+          transform: translate(-14px, 10px);
+        }
+        50% {
+          transform: translate(12px, -11px);
+        }
+        75% {
+          transform: translate(-10px, -9px);
+        }
+        100% {
+          transform: translate(9px, 12px);
+        }
+      }
+      @keyframes flashw {
+        0% {
+          opacity: 0.95;
+        }
+        50% {
+          opacity: 0;
+        }
+        70% {
+          opacity: 0.5;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes ppop2 {
+        from {
+          transform: scale(0.3);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes pfade {
+        to {
+          transform: scale(1.8) translateY(-14px);
+          opacity: 0;
+        }
+      }
+
+      /* base */
+      .screen {
+        position: absolute;
+        inset: 0;
+        display: none;
+      }
+      .screen.on {
+        display: block;
+      }
+      .dec {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .screen.on .dec {
+        animation: fadeIn 0.8s ease;
+      }
+      .ui {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: calc(env(safe-area-inset-top, 0px) + 118px) 14px 90px;
+        overflow-y: auto;
+        text-align: center;
+      }
+      .ui.nohud {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 24px);
+        padding-bottom: 40px;
+        justify-content: center;
+      }
+      .screen.on .ui {
+        animation: fadeIn 0.6s ease;
+      }
+      body.shk .screen.on > * {
+        animation: shk 0.12s 7;
+      }
+      #dark {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        background: radial-gradient(
+          circle var(--fr, 150px) at var(--fx, 50%) var(--fy, 50%),
+          rgba(5, 0, 15, 0) 0,
+          rgba(5, 0, 15, calc(var(--dk, 0.6) * 0.35)) 60%,
+          rgba(5, 0, 15, var(--dk, 0.6)) 100%
+        );
+      }
+      #rain {
+        position: fixed;
+        inset: 0;
+        z-index: 14;
+        pointer-events: none;
+      }
+      .fog {
+        position: fixed;
+        left: -20%;
+        width: 140%;
+        height: 45%;
+        pointer-events: none;
+        z-index: 12;
+        background: radial-gradient(
+          ellipse at 50% 50%,
+          rgba(200, 190, 255, 0.16),
+          transparent 65%
+        );
+        filter: blur(10px);
+        animation: drift 14s ease-in-out infinite alternate;
+      }
+      .fog.f1 {
+        bottom: -6%;
+      }
+      .fog.f2 {
+        bottom: 22%;
+        animation-duration: 19s;
+        animation-direction: alternate-reverse;
+        opacity: 0.7;
+      }
+      #flash {
+        position: fixed;
+        inset: 0;
+        background: #cfe6ff;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 35;
+      }
+      #flash.zp {
+        animation: zap 0.7s ease-out;
+      }
+      #fx {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 70;
+      }
+      #cur {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 100;
+        font-size: 30px;
+        pointer-events: none;
+        opacity: 0;
+        filter: drop-shadow(0 0 10px #ffe9a0);
+        transition: opacity 0.3s;
+      }
+      #cur.seen {
+        opacity: 1;
+      }
+      h2 {
+        font-family: Creepster, cursive;
+        font-size: clamp(28px, 8vw, 40px);
+        color: var(--orange);
+        letter-spacing: 1px;
+        text-shadow: 0 0 14px rgba(255, 138, 61, 0.6);
+      }
+      .lead {
+        max-width: 420px;
+        font-size: 16px;
+        line-height: 1.35;
+        color: #d9ccff;
+        margin: 6px 0 10px;
+      }
+      .sm {
+        font-size: 13px;
+        opacity: 0.85;
+        margin-top: 6px;
+        max-width: 380px;
+      }
+      .go {
+        background: linear-gradient(135deg, #ff8a3d, #ff5fa8);
+        color: #fff;
+        font-weight: 800;
+        font-size: 18px;
+        padding: 12px 26px;
+        border-radius: 30px;
+        box-shadow: 0 8px 22px rgba(255, 100, 70, 0.45);
+        margin-top: 14px;
+      }
+      .back {
+        align-self: flex-start;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 4px 14px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .ans {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+      }
+      .ans input {
+        background: #150a24;
+        border: 2px solid #6b3fa0;
+        color: #fff;
+        border-radius: 14px;
+        padding: 10px 14px;
+        font-size: 18px;
+        width: min(60vw, 220px);
+        text-align: center;
+        outline: none;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .ans .go {
+        margin-top: 0;
+        font-size: 16px;
+        padding: 10px 20px;
+      }
+      .shk2 {
+        animation: shake 0.45s;
+      }
+
+      /* HUD */
+      #hud {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + 10px);
+        left: 12px;
+        right: 64px;
+        z-index: 50;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+      }
+      body.play #hud {
+        display: flex;
+      }
+      #slots {
+        display: flex;
+        gap: 8px;
+      }
+      .sl {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 34px;
+      }
+      .sl .fm {
+        width: 10px;
+        height: 15px;
+        border-radius: 50% 50% 50% 50%/60% 60% 40% 40%;
+        background: radial-gradient(#fff6a8 20%, #ffb347 60%, #ff7a45);
+        box-shadow: 0 0 14px 5px rgba(255, 200, 90, 0.75);
+        animation: flame 0.25s infinite alternate;
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .sl.lit .fm {
+        opacity: 1;
+      }
+      .sl u {
+        display: block;
+        width: 9px;
+        height: 16px;
+        border-radius: 3px;
+        background: #efe6ff;
+        margin-top: 1px;
+      }
+      .sl b {
+        margin-top: 4px;
+        width: 30px;
+        height: 26px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sl.lit b {
+        background: #f1e6c8;
+        color: #3a2a10;
+        animation: pop 0.5s;
+      }
+      #next {
+        margin-top: 6px;
+        font-size: 13px;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 12px;
+        padding: 4px 10px;
+        max-width: 100%;
+        line-height: 1.25;
+      }
+      #snd {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + 10px);
+        right: 12px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        font-size: 22px;
+        z-index: 52;
+        display: none;
+      }
+      body.play #snd,
+      body.sndon #snd {
+        display: block;
+      }
+      #hintBtn {
+        position: fixed;
+        right: 14px;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+        z-index: 55;
+        display: none;
+        background: #ffd36b;
+        color: #3a2a10;
+        font-weight: 800;
+        padding: 10px 18px;
+        border-radius: 26px;
+        box-shadow: 0 0 20px rgba(255, 211, 107, 0.6);
+      }
+      #hintBtn.show {
+        display: block;
+        animation: pop 0.5s;
+      }
+      #hintBox {
+        position: fixed;
+        right: 14px;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+        z-index: 56;
+        max-width: min(78vw, 320px);
+        background: #fff6d8;
+        color: #3a2a10;
+        font-weight: 700;
+        border-radius: 16px;
+        padding: 10px 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        display: none;
+        text-align: left;
+        font-size: 14px;
+      }
+      #hintBox.show {
+        display: block;
+        animation: pop 0.4s;
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 14%;
+        transform: translateX(-50%);
+        background: #fff;
+        color: #3a2a10;
+        border-radius: 20px;
+        padding: 10px 18px;
+        font-weight: 800;
+        z-index: 90;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+        max-width: 86vw;
+        text-align: center;
+      }
+      #toast.show {
+        opacity: 1;
+      }
+      #clue {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.65);
+        padding: 16px;
+      }
+      #clue.on {
+        display: flex;
+        animation: fadeIn 0.3s;
+      }
+      .cc {
+        width: min(92vw, 380px);
+        background: linear-gradient(#2b1a40, #170c26);
+        border: 3px solid var(--orange);
+        border-radius: 22px;
+        padding: 22px 18px;
+        text-align: center;
+        box-shadow: 0 0 40px rgba(255, 138, 61, 0.4);
+        animation: pop 0.5s;
+      }
+      .cn {
+        font-family: Creepster;
+        font-size: 28px;
+        color: var(--orange);
+      }
+      .cl {
+        font-size: 70px;
+        font-weight: 800;
+        color: #ffe9a0;
+        text-shadow: 0 0 24px #ffb347;
+        line-height: 1.1;
+      }
+      .cc p {
+        font-size: 16px;
+        line-height: 1.4;
+        margin-top: 6px;
+        color: #e8dcff;
+      }
+      #again {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        opacity: 0.3;
+        z-index: 60;
+        font-size: 24px;
+        display: none;
+      }
+
+      /* JUMPSCARE overlay */
+      #js {
+        position: fixed;
+        inset: 0;
+        z-index: 85;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #000;
+      }
+      #js.on {
+        display: flex;
+      }
+      #js .jsbg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(transparent 25%, rgba(150, 0, 0, 0.9));
+      }
+      #js .jsw {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: jit2 0.05s infinite;
+      }
+      #js .jsi {
+        width: min(92vw, 66vh);
+        transform: scale(0.2);
+        opacity: 0;
+        filter: drop-shadow(-6px 0 0 rgba(255, 0, 0, 0.7))
+          drop-shadow(6px 0 0 rgba(0, 255, 255, 0.55))
+          drop-shadow(0 0 40px #f00);
+      }
+      #js .jsi svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      #js.on .jsi {
+        animation: zoomf 0.16s ease-out forwards;
+      }
+      #js.rise .jsw {
+        align-items: flex-end;
+      }
+      #js.rise .jsi {
+        width: min(74vw, 56vh);
+        transform: translateY(100%);
+        opacity: 1;
+        animation: riseup 0.2s ease-out forwards;
+      }
+      #js .jsflash {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        opacity: 0;
+        z-index: 3;
+        pointer-events: none;
+      }
+      #js.on .jsflash {
+        animation: flashw 0.35s ease-out;
+      }
+
+      /* decor pieces */
+      .bat {
+        position: absolute;
+        font-size: 26px;
+        animation: batfly 12s linear infinite;
+      }
+      .ghost {
+        position: absolute;
+        font-size: 46px;
+        line-height: 1;
+        animation: ghostf 7s ease-in-out infinite;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+      }
+      .ghost::before {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        margin-left: -9px;
+        border-left: 9px solid transparent;
+        border-right: 9px solid transparent;
+        border-bottom: 20px solid #ff5fa8;
+        transform: rotate(10deg);
+      }
+      .ghost::after {
+        content: "";
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        margin-left: 3px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ffe066;
+      }
+      .fc {
+        position: absolute;
+        font-size: 28px;
+        animation: bob 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 10px #ffb347);
+      }
+      .spider {
+        position: absolute;
+        top: -4px;
+        transform-origin: 50% 0;
+        animation: dangle 3s ease-in-out infinite;
+      }
+      .spider i {
+        display: block;
+        width: 1.5px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.5);
+      }
+      .spider span {
+        display: block;
+        font-size: 22px;
+        line-height: 1;
+      }
+      .dust i {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(255, 230, 180, 0.6);
+        animation: dustf 6s linear infinite;
+      }
+      .d-title {
+        background: radial-gradient(ellipse at 70% 12%, #3a2a66, #0a0615 60%);
+      }
+      .tmoon {
+        position: absolute;
+        top: 8%;
+        right: 12%;
+        font-size: 80px;
+        filter: drop-shadow(0 0 30px #fff6a8);
+      }
+      .d-hall {
+        background: repeating-linear-gradient(
+          90deg,
+          #1a0c2b 0 38px,
+          #20103a 38px 40px
+        );
+        box-shadow: inset 0 -120px 120px #07040f;
+      }
+      .d-lib {
+        background: linear-gradient(#1a1030, #0d0819);
+      }
+      .shelf {
+        position: absolute;
+        top: 8%;
+        bottom: 0;
+        width: 22%;
+        background:
+          repeating-linear-gradient(0deg, #4a2c18 0 6px, transparent 6px 70px),
+          repeating-linear-gradient(
+            90deg,
+            #6a2c3e 0 14px,
+            #2f4f6f 14px 26px,
+            #7a5c1e 26px 40px,
+            #2c5a3a 40px 52px
+          );
+      }
+      .shelf.s1 {
+        left: 0;
+      }
+      .shelf.s2 {
+        right: 0;
+      }
+      .fb {
+        position: absolute;
+        font-size: 30px;
+        animation: bob 4s ease-in-out infinite;
+      }
+      .d-kit {
+        background: linear-gradient(#2a1620, #12080c);
+      }
+      .pan {
+        position: absolute;
+        top: 0;
+        font-size: 38px;
+        transform-origin: 50% 0;
+        animation: dangle 4s ease-in-out infinite;
+      }
+      .d-pia {
+        background: linear-gradient(#150f2e, #0a0618);
+      }
+      .nt {
+        position: absolute;
+        bottom: 10%;
+        font-size: 28px;
+        color: #ffd36b;
+        animation: noteup 5s linear infinite;
+        opacity: 0;
+      }
+      .d-clk {
+        background: linear-gradient(#1a1426, #0b0814);
+      }
+      .pend {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 4px;
+        height: 36vh;
+        background: #b8892f;
+        transform-origin: 50% 0;
+        animation: pend 3s ease-in-out infinite;
+      }
+      .pend::after {
+        content: "";
+        position: absolute;
+        bottom: -14px;
+        left: -14px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #b8892f;
+      }
+      .d-gra {
+        background: linear-gradient(#1a2038, #0a0d18 70%, #0d1a12);
+      }
+      .gmoon {
+        position: absolute;
+        top: 6%;
+        left: 10%;
+        font-size: 70px;
+        filter: drop-shadow(0 0 30px #fff6a8);
+      }
+      .tree {
+        position: absolute;
+        bottom: 0;
+        font-size: 90px;
+        opacity: 0.55;
+        filter: brightness(0.3);
+      }
+      .d-mir {
+        background: radial-gradient(ellipse at 50% 40%, #2b1a40, #0a0614 75%);
+      }
+      .sconce {
+        position: absolute;
+        top: 30%;
+        font-size: 34px;
+        animation: bob 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 14px #ffb347);
+      }
+      .d-cel {
+        background: linear-gradient(#17120f, #080605);
+        box-shadow: inset 0 0 160px rgba(120, 0, 0, 0.35);
+      }
+      .chain {
+        position: absolute;
+        top: 0;
+        width: 5px;
+        height: 30vh;
+        background: repeating-linear-gradient(0deg, #777 0 8px, #444 8px 12px);
+        transform-origin: 50% 0;
+        animation: dangle 5s ease-in-out infinite;
+      }
+
+      /* title / storm */
+      #title h1 {
+        font-family: Creepster, cursive;
+        font-size: clamp(40px, 11vw, 76px);
+        color: var(--orange);
+        text-shadow:
+          0 0 18px rgba(255, 138, 61, 0.7),
+          0 4px 0 #3a1200;
+        letter-spacing: 2px;
+        line-height: 1.05;
+        animation: flick 5s infinite;
+      }
+      #title .sub {
+        font-size: clamp(17px, 4.6vw, 24px);
+        color: #d9ccff;
+        margin-top: 10px;
+      }
+      .mansion {
+        position: absolute;
+        left: 50%;
+        bottom: 16%;
+        width: min(88vw, 420px);
+        height: 34vh;
+        transform: translateX(-50%);
+      }
+      .m {
+        position: absolute;
+        bottom: 0;
+        background: #0d0818;
+      }
+      .m1 {
+        left: 20%;
+        right: 20%;
+        height: 70%;
+      }
+      .m2 {
+        left: 4%;
+        width: 24%;
+        height: 94%;
+      }
+      .m3 {
+        right: 4%;
+        width: 24%;
+        height: 80%;
+      }
+      .roof {
+        position: absolute;
+        bottom: 100%;
+        left: -8%;
+        right: -8%;
+        height: 50%;
+        background: #0d0818;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+      .win {
+        position: absolute;
+        width: 16%;
+        height: 12%;
+        background: #ffd36b;
+        box-shadow: 0 0 14px #ffb347;
+        animation: flick 3s infinite;
+      }
+      .fence {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 10%;
+        height: 70px;
+        background: repeating-linear-gradient(
+          90deg,
+          #0b0613 0 5px,
+          transparent 5px 20px
+        );
+        border-top: 5px solid #0b0613;
+      }
+      #stTxt {
+        min-height: 120px;
+        font-size: clamp(17px, 4.6vw, 22px);
+        line-height: 1.5;
+        background: rgba(10, 4, 20, 0.7);
+        border: 2px solid #6b3fa0;
+        border-radius: 18px;
+        padding: 14px 18px;
+        max-width: 420px;
+        width: 100%;
+        text-align: left;
+      }
+      #stTxt p {
+        margin: 2px 0;
+      }
+
+      /* hall */
+      .doors {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        width: min(94vw, 400px);
+        margin-top: 6px;
+      }
+      .door {
+        position: relative;
+        aspect-ratio: 3/4;
+        border-radius: 50px 50px 8px 8px;
+        background: linear-gradient(#5a3420, #3a1f12);
+        border: 3px solid #1b0d07;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding-bottom: 8px;
+        box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);
+      }
+      .door .eyes {
+        position: absolute;
+        top: 20%;
+        display: flex;
+        gap: 10px;
+      }
+      .door .eyes i {
+        width: 10px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ffe066;
+        box-shadow: 0 0 8px 3px rgba(255, 224, 102, 0.8);
+        animation: blinkeye 3.2s infinite;
+      }
+      .door .ic {
+        font-size: 30px;
+      }
+      .door small {
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .door .lk {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: rgba(0, 0, 0, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+      }
+      .door.locked .lk {
+        display: flex;
+      }
+      .door.now {
+        animation: glowp 1.6s infinite;
+        border-color: var(--orange);
+      }
+      .door.done::after {
+        content: "✅";
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        font-size: 16px;
+      }
+      .door.done .eyes i {
+        animation: none;
+        transform: scaleY(0.1);
+      }
+      .door.hatch {
+        grid-column: 1/-1;
+        aspect-ratio: auto;
+        height: 70px;
+        border-radius: 14px;
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px;
+        align-items: center;
+        padding: 0;
+        background: linear-gradient(#34343f, #1f1f28);
+      }
+
+      /* rooms */
+      .coded {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        margin: 8px 0;
+      }
+      .coded span {
+        width: 34px;
+        height: 44px;
+        border-radius: 8px;
+        background: #f1e6c8;
+        color: #3a2a10;
+        font-weight: 800;
+        font-size: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 14px rgba(255, 224, 150, 0.4);
+        animation: flick 6s infinite;
+      }
+      .alpha {
+        display: grid;
+        grid-template-columns: repeat(13, 1fr);
+        gap: 3px;
+        width: min(94vw, 380px);
+        margin-top: 6px;
+      }
+      .alpha span {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 5px;
+        padding: 2px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 12px;
+        line-height: 1.25;
+      }
+      .alpha b {
+        color: #ffd9a0;
+      }
+      .alpha i {
+        font-style: normal;
+        color: #9ff0c0;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: min(94vw, 380px);
+      }
+      .st {
+        position: relative;
+        background: #2a1a38;
+        border: 2px solid #6b3fa0;
+        border-radius: 16px;
+        padding: 14px 8px;
+        font-weight: 700;
+        font-size: 15px;
+        min-height: 70px;
+        color: #fff;
+      }
+      .st.sel {
+        border-color: var(--orange);
+        background: #3b2250;
+      }
+      .st .nb {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--orange);
+        color: #fff;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .bowl {
+        font-size: 90px;
+        display: none;
+        margin-top: 10px;
+        animation: bob 2s infinite;
+      }
+      .bowl.on {
+        display: block;
+      }
+      .keys {
+        display: flex;
+        gap: 10px;
+        margin: 10px 0;
+      }
+      .key {
+        width: 62px;
+        height: 120px;
+        border-radius: 10px 10px 18px 18px;
+        background: #e9e5f5;
+        color: #333;
+        font-weight: 800;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 8px;
+        box-shadow: 0 6px 0 #9a8fb8;
+      }
+      .key.lit {
+        box-shadow:
+          0 0 30px 10px var(--c),
+          0 6px 0 #9a8fb8;
+        background: var(--c);
+        transform: translateY(4px);
+      }
+      .plaque {
+        background: #2b1a14;
+        border: 2px solid #8a5a2c;
+        border-radius: 12px;
+        padding: 10px 14px;
+        color: #f1d7a8;
+        font-style: italic;
+        max-width: 360px;
+        margin: 6px 0 10px;
+        font-size: 15px;
+      }
+      #clock {
+        width: min(58vw, 200px);
+        height: auto;
+        filter: drop-shadow(0 0 14px rgba(255, 200, 120, 0.4));
+      }
+      .digi {
+        font-family: "Courier New", monospace;
+        font-size: 26px;
+        color: #ffd36b;
+        margin: 4px 0;
+      }
+      .ctl {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 6px;
+      }
+      .ctl > div {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 6px 10px;
+        border-radius: 14px;
+      }
+      .ctl span {
+        font-size: 13px;
+        opacity: 0.8;
+      }
+      .ctl button {
+        min-width: 38px;
+        height: 36px;
+        border-radius: 10px;
+        background: #3b2250;
+        font-weight: 800;
+        color: #fff;
+      }
+      .graves {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        width: min(92vw, 360px);
+        margin-top: 8px;
+      }
+      .gv {
+        position: relative;
+        background: linear-gradient(#7a7a8c, #4d4d5c);
+        border-radius: 50px 50px 6px 6px;
+        padding: 18px 8px 12px;
+        min-height: 120px;
+        font-weight: 700;
+        font-size: 14px;
+        color: #1a1a24;
+        box-shadow: inset 0 0 0 3px #2d2d38;
+      }
+      .gv b {
+        display: block;
+        font-family: Creepster;
+        font-size: 20px;
+        color: #2a2a38;
+      }
+      .gv.sel {
+        background: linear-gradient(#b8f0d0, #6fcf97);
+        box-shadow:
+          inset 0 0 0 3px #2d2d38,
+          0 0 22px #7df0c0;
+      }
+      .mirror {
+        position: relative;
+        width: min(80vw, 300px);
+        height: min(46vh, 330px);
+        border-radius: 150px 150px 30px 30px;
+        border: 8px solid #b8892f;
+        box-shadow:
+          0 0 30px rgba(255, 200, 100, 0.35),
+          inset 0 0 30px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+        margin-top: 6px;
+        background: linear-gradient(#1c3b4a, #0b1a22);
+      }
+      .mbg {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .mtext p {
+        font-weight: 800;
+        font-size: 17px;
+        color: #fff;
+        text-shadow: 0 0 10px #7df9ff;
+        margin: 6px 0;
+      }
+      #shadow {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 90px;
+        margin-left: -45px;
+        transition: transform 0.3s;
+        opacity: 0.85;
+      }
+      #shadow svg {
+        width: 100%;
+        display: block;
+      }
+      #shadow .ey {
+        animation: blinkeye 2.6s infinite;
+      }
+      #mfog {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transition: opacity 1.2s;
+        touch-action: none;
+      }
+      .bigdoor {
+        position: relative;
+        width: min(56vw, 190px);
+        height: min(24vh, 170px);
+        display: flex;
+        border-radius: 100px 100px 6px 6px;
+        overflow: hidden;
+        border: 6px solid #2a1f1a;
+        margin: 6px auto;
+        background: #120a08;
+        box-shadow: 0 0 40px rgba(255, 40, 40, 0.35);
+      }
+      .dl,
+      .dr {
+        flex: 1;
+        background: repeating-linear-gradient(
+          90deg,
+          #4a3326 0 10px,
+          #3a281d 10px 12px
+        );
+        transition: transform 1.2s;
+        position: relative;
+        z-index: 1;
+      }
+      .bigdoor.open .dl {
+        transform: translateX(-102%);
+      }
+      .bigdoor.open .dr {
+        transform: translateX(102%);
+      }
+      .keyhole {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 18px;
+        height: 28px;
+        margin: -14px 0 0 -9px;
+        background: #000;
+        border-radius: 9px 9px 3px 3px;
+        box-shadow: 0 0 14px 5px rgba(255, 60, 60, 0.7);
+        z-index: 2;
+      }
+      .tiles {
+        display: flex;
+        gap: 6px;
+        margin: 8px 0;
+      }
+      .tiles b {
+        width: 34px;
+        height: 42px;
+        border-radius: 8px;
+        background: #f1e6c8;
+        color: #3a2a10;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tiles b.on {
+        animation: pop 0.4s;
+        box-shadow: 0 0 16px #ffb347;
+      }
+      .chase {
+        position: relative;
+        width: min(92vw, 380px);
+        height: min(36vh, 260px);
+        border: 2px dashed #6b3fa0;
+        border-radius: 18px;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at 50% 100%,
+          rgba(255, 138, 61, 0.14),
+          rgba(0, 0, 0, 0.4)
+        );
+        margin-top: 8px;
+        touch-action: manipulation;
+      }
+      .thief {
+        position: absolute;
+        width: 70px;
+        height: 100px;
+        filter: drop-shadow(0 0 16px rgba(255, 0, 0, 0.6));
+        animation: ppop2 0.25s ease-out;
+      }
+      .thief svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .thief .tc {
+        position: absolute;
+        left: 50%;
+        bottom: 4%;
+        transform: translateX(-50%);
+        font-size: 30px;
+      }
+      .pf {
+        position: absolute;
+        font-size: 34px;
+        animation: pfade 0.6s forwards;
+        pointer-events: none;
+      }
+
+      /* ending */
+      .stg {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 100%;
+      }
+      .stg.on {
+        display: flex;
+        animation: fadeIn 0.6s;
+      }
+      #endBg {
+        background: radial-gradient(ellipse at 50% 30%, #2a1038, #07040f 70%);
+      }
+      #end.sParty #endBg {
+        background: linear-gradient(#ff9ec7, #ffe3a0 55%, #ffc6dd);
+      }
+      #end.sCert #endBg {
+        background: radial-gradient(ellipse at 50% 30%, #4a2a66, #120a1e 75%);
+      }
+      #end.sWall #endBg {
+        background:
+          repeating-linear-gradient(0deg, #1d0f14 0 38px, #120609 38px 40px),
+          #150a0f;
+        box-shadow: inset 0 0 180px #000;
+      }
+      .revt {
+        font-family: Creepster;
+        font-size: clamp(26px, 7vw, 40px);
+        color: #ffe9a0;
+        min-height: 96px;
+        text-shadow: 0 0 14px #ff8a3d;
+        padding: 0 10px;
+      }
+      .revt.big {
+        color: #ff3b3b;
+        font-size: clamp(32px, 9vw, 54px);
+        text-shadow: 0 0 22px #ff0000;
+      }
+      .reflW {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        min-height: 230px;
+        margin-top: 8px;
+      }
+      .refl {
+        position: relative;
+        width: min(44vw, 170px);
+        transform: translateX(-120vw);
+      }
+      .refl.go {
+        animation: walkin 2.4s ease-out both;
+      }
+      .refl.go2 {
+        transform: none;
+        animation: sway2 1.6s ease-in-out infinite;
+      }
+      .refl.poof {
+        transform: none;
+        animation: poofA 1s forwards;
+      }
+      .refl svg {
+        width: 100%;
+        display: block;
+        filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+      }
+      .refl .mini {
+        position: absolute;
+        bottom: 14%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 46px;
+      }
+      #cakeBig {
+        position: absolute;
+        top: 30px;
+        font-size: 96px;
+        opacity: 0;
+        transform: scale(0.3);
+      }
+      #cakeBig.show {
+        opacity: 1;
+        transform: scale(1);
+        transition: 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+        animation: cakeglow 2s infinite;
+      }
+      .partyT {
+        font-family: Creepster;
+        font-size: clamp(40px, 11vw, 70px);
+        color: #ff3d8a;
+        text-shadow: 0 4px 0 #fff;
+      }
+      .pgs {
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        margin: 30px 0 10px;
+        flex-wrap: wrap;
+      }
+      .pgs .ghost {
+        position: relative;
+        animation: dance 1s ease-in-out infinite;
+      }
+      .pgs .ghost:nth-child(2n) {
+        animation-delay: 0.25s;
+      }
+      .pgs .ghost:nth-child(3n) {
+        animation-delay: 0.5s;
+      }
+      #stParty .lead {
+        color: #5a2a4a;
+        font-weight: 700;
+      }
+      .bln {
+        position: fixed;
+        bottom: -90px;
+        font-size: 54px;
+        z-index: 45;
+        animation: rise 8s linear forwards;
+        pointer-events: none;
+      }
+      .cert {
+        position: relative;
+        width: min(92vw, 400px);
+        background: linear-gradient(#fdf3d2, #f1deaa);
+        color: #4a2f10;
+        border-radius: 10px;
+        padding: 22px 18px 26px;
+        border: 6px double #b8892f;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        animation: certin 0.9s ease-out both;
+        text-align: center;
+      }
+      .ct {
+        font-family: Creepster;
+        font-size: 26px;
+        color: #8a2a2a;
+        letter-spacing: 1px;
+      }
+      .cn2 {
+        font-family: Creepster;
+        font-size: 38px;
+        color: #b8620f;
+        margin: 6px 0 0;
+      }
+      .cert p {
+        font-size: 15px;
+        margin: 6px 0;
+        font-weight: 700;
+      }
+      .cert small {
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0.8;
+      }
+      .rk {
+        font-weight: 800;
+        font-size: 17px;
+        color: #8a2a2a;
+        margin-top: 10px;
+        border-top: 2px dashed #b8892f;
+        padding-top: 8px;
+      }
+      .sg {
+        font-family: "Reenie Beanie", cursive;
+        font-size: 26px;
+        margin-top: 6px;
+      }
+      .cert .seal2 {
+        position: absolute;
+        right: 12px;
+        bottom: 10px;
+        font-size: 42px;
+        transform: rotate(14deg);
+      }
+      #blood {
+        font-family: "Reenie Beanie", "Caveat", cursive;
+        color: #b3001b;
+        font-size: clamp(32px, 8.4vw, 54px);
+        line-height: 1.3;
+        text-shadow:
+          0 0 8px rgba(255, 0, 40, 0.55),
+          0 2px 0 #4a0010;
+        padding: 0 14px;
+        max-width: 560px;
+      }
+      .bl {
+        margin: 12px 0;
+      }
+      .wd {
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .ch {
+        display: inline-block;
+        position: relative;
+        opacity: 0;
+      }
+      .ch.in {
+        animation: paint 0.35s ease-out forwards;
+      }
+      .drip {
+        position: absolute;
+        top: 70%;
+        height: 0;
+        background: linear-gradient(#b3001b, #8a0014);
+        border-radius: 0 0 3px 3px;
+        animation: dripgrow ease-in forwards;
+      }
+      .drip::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -5px;
+        width: 8px;
+        height: 10px;
+        margin-left: -4px;
+        border-radius: 50% 50% 55% 55%/40% 40% 60% 60%;
+        background: #b3001b;
+      }
+      .fd {
+        position: fixed;
+        width: 8px;
+        height: 12px;
+        margin-left: -4px;
+        border-radius: 50% 50% 55% 55%/40% 40% 60% 60%;
+        background: #b3001b;
+        z-index: 60;
+        pointer-events: none;
+        animation: fdrop 1.3s ease-in forwards;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="rain"></canvas>
+    <div class="fog f1"></div>
+    <div class="fog f2"></div>
+    <div id="flash"></div>
+    <div id="dark"></div>
+    <canvas id="fx"></canvas>
+    <div id="cur">🔦</div>
+    <div id="hud">
+      <div id="slots"></div>
+      <div id="next">Start with the Library 📚</div>
+    </div>
+    <button id="snd" aria-label="sound">🔊</button>
+    <div id="toast"></div>
+    <button id="hintBtn">💡 Hint</button>
+    <div id="hintBox"></div>
+    <div id="clue">
+      <div class="cc">
+        <div class="cn" id="cnum"></div>
+        <div class="cl" id="clet"></div>
+        <p id="ctxt"></p>
+        <button class="go" id="cgo">Back to the hall ▶</button>
+      </div>
+    </div>
+    <button id="again" aria-label="play again">↻</button>
+    <div id="js">
+      <div class="jsbg"></div>
+      <div class="jsw" id="jsw"></div>
+      <div class="jsflash"></div>
+    </div>
+
+    <!-- TITLE -->
+    <section id="title" class="screen on">
+      <div class="dec d-title">
+        <div class="tmoon">🌕</div>
+        <div class="bat" style="top: 18%; animation-duration: 13s">🦇</div>
+        <div
+          class="bat"
+          style="top: 34%; animation-duration: 17s; animation-delay: -6s"
+        >
+          🦇
+        </div>
+        <div
+          class="bat"
+          style="top: 10%; animation-duration: 11s; animation-delay: -3s"
+        >
+          🦇
+        </div>
+        <div class="mansion">
+          <div class="m m2">
+            <div class="roof"></div>
+            <div class="win" style="left: 34%; top: 20%"></div>
+          </div>
+          <div class="m m1">
+            <div class="roof"></div>
+            <div class="win" style="left: 14%; top: 24%"></div>
+            <div
+              class="win"
+              style="right: 14%; top: 24%; animation-delay: -1s"
+            ></div>
+            <div
+              class="win"
+              style="left: 42%; top: 56%; animation-delay: -2s"
+            ></div>
+          </div>
+          <div class="m m3">
+            <div class="roof"></div>
+            <div
+              class="win"
+              style="left: 34%; top: 26%; animation-delay: -1.5s"
+            ></div>
+          </div>
+        </div>
+        <div class="fence"></div>
+      </div>
+      <div class="ui nohud">
+        <h1>THE HAUNTED<br />BIRTHDAY MYSTERY</h1>
+        <p class="sub">Who stole Isha's birthday cake? 🎂👻</p>
+        <button class="go" id="enter">Enter the mansion 🕯️</button>
+        <p class="sm">Sound on makes it spookier 🔊 (keep the volume low 😅)</p>
+      </div>
+    </section>
+
+    <!-- STORM -->
+    <section id="storm" class="screen">
+      <div class="dec d-title">
+        <div class="tmoon" style="opacity: 0.5">🌑</div>
+        <div class="mansion">
+          <div class="m m2">
+            <div class="roof"></div>
+            <div class="win" style="left: 34%; top: 20%"></div>
+          </div>
+          <div class="m m1">
+            <div class="roof"></div>
+            <div class="win" style="left: 14%; top: 24%"></div>
+            <div
+              class="win"
+              style="right: 14%; top: 24%; animation-delay: -1s"
+            ></div>
+            <div
+              class="win"
+              style="left: 42%; top: 56%; animation-delay: -2s"
+            ></div>
+          </div>
+          <div class="m m3">
+            <div class="roof"></div>
+            <div
+              class="win"
+              style="left: 34%; top: 26%; animation-delay: -1.5s"
+            ></div>
+          </div>
+        </div>
+        <div class="fence"></div>
+      </div>
+      <div
+        class="ui nohud"
+        style="justify-content: flex-end; padding-bottom: 7vh"
+      >
+        <div id="stTxt"></div>
+        <button class="go" id="gate" style="display: none">
+          Open the gate 🚪
+        </button>
+      </div>
+    </section>
+
+    <!-- HALL -->
+    <section id="hall" class="screen">
+      <div class="dec d-hall">
+        <div class="ghost" style="left: 8%; top: 62%">👻</div>
+        <div class="ghost" style="right: 10%; top: 70%; animation-delay: -3s">
+          👻
+        </div>
+        <div
+          class="ghost"
+          style="left: 44%; top: 84%; animation-delay: -5s; font-size: 36px"
+        >
+          👻
+        </div>
+        <div class="bat" style="top: 20%; animation-duration: 14s">🦇</div>
+        <div
+          class="bat"
+          style="top: 40%; animation-duration: 18s; animation-delay: -7s"
+        >
+          🦇
+        </div>
+        <div class="fc" style="left: 6%; top: 26%">🕯️</div>
+        <div class="fc" style="left: 90%; top: 30%; animation-delay: -1s">
+          🕯️
+        </div>
+        <div class="fc" style="left: 20%; top: 48%; animation-delay: -2s">
+          🕯️
+        </div>
+        <div class="fc" style="left: 76%; top: 52%; animation-delay: -1.5s">
+          🕯️
+        </div>
+        <div class="spider" style="left: 16%">
+          <i style="height: 70px"></i><span>🕷️</span>
+        </div>
+        <div class="spider" style="left: 62%; animation-delay: -1.5s">
+          <i style="height: 40px"></i><span>🕷️</span>
+        </div>
+        <div class="spider" style="left: 86%; animation-delay: -2.2s">
+          <i style="height: 90px"></i><span>🕷️</span>
+        </div>
+      </div>
+      <div class="ui">
+        <p class="lead" style="margin-top: 0">
+          The Grand Hall. Seven doors, one mystery. 🕯️
+        </p>
+        <div class="doors">
+          <button class="door" data-i="0">
+            <div class="eyes"><i></i><i></i></div>
+            <span class="ic">📚</span><small>Library</small>
+            <div class="lk">🔒</div>
+          </button>
+          <button class="door" data-i="1">
+            <div class="eyes"><i></i><i></i></div>
+            <span class="ic">🍜</span><small>Kitchen</small>
+            <div class="lk">🔒</div>
+          </button>
+          <button class="door" data-i="2">
+            <div class="eyes"><i></i><i></i></div>
+            <span class="ic">🎹</span><small>Piano Room</small>
+            <div class="lk">🔒</div>
+          </button>
+          <button class="door" data-i="3">
+            <div class="eyes"><i></i><i></i></div>
+            <span class="ic">🕰️</span><small>Clock Tower</small>
+            <div class="lk">🔒</div>
+          </button>
+          <button class="door" data-i="4">
+            <div class="eyes"><i></i><i></i></div>
+            <span class="ic">⚰️</span><small>Graveyard</small>
+            <div class="lk">🔒</div>
+          </button>
+          <button class="door" data-i="5">
+            <div class="eyes"><i></i><i></i></div>
+            <span class="ic">🪞</span><small>Mirror Room</small>
+            <div class="lk">🔒</div>
+          </button>
+          <button class="door hatch" data-i="6">
+            <span class="ic">🚪</span><small>The Cellar</small>
+            <div class="lk">🔒</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="lib" class="screen">
+      <div class="dec d-lib">
+        <div class="shelf s1"></div>
+        <div class="shelf s2"></div>
+        <div class="dust" id="dust"></div>
+        <span class="fb" style="left: 26%; top: 30%">📖</span
+        ><span class="fb" style="left: 64%; top: 44%; animation-delay: -2s"
+          >📕</span
+        ><span class="fb" style="left: 40%; top: 70%; animation-delay: -1s"
+          >📗</span
+        >
+        <div class="ghost" style="left: 70%; top: 20%; font-size: 36px">👻</div>
+      </div>
+      <div class="ui">
+        <button class="back" data-back>‹ Hall</button>
+        <h2>The Library 📚</h2>
+        <p class="lead">
+          A torn note is stuck between two old books. It is written in a secret
+          code.
+        </p>
+        <div class="coded" id="coded"></div>
+        <p class="sm">
+          Every letter is ONE step ahead of the real letter. So L is really K.
+        </p>
+        <p class="sm" style="margin-top: 10px">
+          Code letter (top) ▸ Real letter (bottom)
+        </p>
+        <div class="alpha" id="alpha"></div>
+        <div class="ans">
+          <input
+            id="libIn"
+            maxlength="10"
+            placeholder="the real word"
+            autocomplete="off"
+          /><button class="go" id="libGo">Check 🔍</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KITCHEN -->
+    <section id="kit" class="screen">
+      <div class="dec d-kit">
+        <div class="pan" style="left: 12%">🍳</div>
+        <div class="pan" style="left: 44%; animation-delay: -1.5s">🥘</div>
+        <div class="pan" style="left: 78%; animation-delay: -2.5s">🍲</div>
+        <div class="bat" style="top: 60%; animation-duration: 16s">🦇</div>
+        <div class="ghost" style="left: 10%; top: 66%; font-size: 38px">👻</div>
+      </div>
+      <div class="ui">
+        <button class="back" data-back>‹ Hall</button>
+        <h2>The Kitchen 🍜</h2>
+        <p class="lead">
+          The noodle recipe fell on the floor and got mixed up. Tap the steps in
+          the right order.
+        </p>
+        <div class="steps" id="steps"></div>
+        <div class="bowl" id="bowl">🍜</div>
+      </div>
+    </section>
+
+    <!-- PIANO -->
+    <section id="pia" class="screen">
+      <div class="dec d-pia" id="piaDec">
+        <div class="ghost" style="left: 72%; top: 60%; font-size: 38px">👻</div>
+        <div class="spider" style="left: 20%">
+          <i style="height: 80px"></i><span>🕷️</span>
+        </div>
+      </div>
+      <div class="ui">
+        <button class="back" data-back>‹ Hall</button>
+        <h2>The Piano Room 🎹</h2>
+        <p class="lead">
+          The old piano plays a ghost song all by itself. Listen, then play it
+          back.
+        </p>
+        <div class="keys" id="keys"></div>
+        <button class="go" id="replay" style="margin-top: 4px">
+          ▶ Play it again
+        </button>
+        <p class="sm" id="piaMsg"></p>
+      </div>
+    </section>
+
+    <!-- CLOCK -->
+    <section id="clk" class="screen">
+      <div class="dec d-clk">
+        <div class="pend"></div>
+        <div class="bat" style="top: 16%; animation-duration: 12s">🦇</div>
+        <div
+          class="bat"
+          style="top: 50%; animation-duration: 15s; animation-delay: -5s"
+        >
+          🦇
+        </div>
+      </div>
+      <div class="ui">
+        <button class="back" data-back>‹ Hall</button>
+        <h2>The Clock Tower 🕰️</h2>
+        <p class="plaque">
+          I wake when the HOUR is the number of letters in your name, and the
+          MINUTES are your age.
+        </p>
+        <svg id="clock" viewBox="0 0 200 200">
+          <circle
+            cx="100"
+            cy="100"
+            r="92"
+            fill="#1b1224"
+            stroke="#b8892f"
+            stroke-width="6"
+          />
+          <g id="ticks" stroke="#f1d7a8" stroke-width="3"></g>
+          <g
+            fill="#f1d7a8"
+            font-weight="800"
+            font-size="18"
+            text-anchor="middle"
+          >
+            <text x="100" y="42">12</text>
+            <text x="162" y="106">3</text>
+            <text x="100" y="170">6</text>
+            <text x="38" y="106">9</text>
+          </g>
+          <line
+            id="hH"
+            x1="100"
+            y1="100"
+            x2="100"
+            y2="60"
+            stroke="#ff8a3d"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <line
+            id="hM"
+            x1="100"
+            y1="100"
+            x2="100"
+            y2="34"
+            stroke="#f1d7a8"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <circle cx="100" cy="100" r="7" fill="#ff5fa8" />
+        </svg>
+        <div class="digi" id="digi">12:00</div>
+        <div class="ctl">
+          <div>
+            <span>Hour</span><button data-h="-1">−</button
+            ><button data-h="1">+</button>
+          </div>
+          <div>
+            <span>Minutes</span><button data-m="-5">−5</button
+            ><button data-m="-1">−1</button><button data-m="1">+1</button
+            ><button data-m="5">+5</button>
+          </div>
+        </div>
+        <button class="go" id="ring">🔔 Ring the bell</button>
+      </div>
+    </section>
+
+    <!-- GRAVEYARD -->
+    <section id="gra" class="screen">
+      <div class="dec d-gra">
+        <div class="gmoon">🌕</div>
+        <div class="tree" style="left: 2%">🌲</div>
+        <div class="tree" style="right: 2%">🌲</div>
+        <div class="tree" style="left: 40%; font-size: 60px">🌳</div>
+        <div class="bat" style="top: 14%; animation-duration: 12s">🦇</div>
+        <div
+          class="bat"
+          style="top: 30%; animation-duration: 16s; animation-delay: -4s"
+        >
+          🦇
+        </div>
+        <div class="ghost" style="left: 60%; top: 70%; font-size: 40px">👻</div>
+      </div>
+      <div class="ui">
+        <button class="back" data-back>‹ Hall</button>
+        <h2>The Graveyard ⚰️</h2>
+        <p class="lead">
+          Funny names are carved on the graves. Tap them from the OLDEST year to
+          the NEWEST.
+        </p>
+        <div class="graves" id="graves"></div>
+        <p class="sm" id="graMsg"></p>
+      </div>
+    </section>
+
+    <!-- MIRROR -->
+    <section id="mir" class="screen">
+      <div class="dec d-mir">
+        <div class="sconce" style="left: 6%">🕯️</div>
+        <div class="sconce" style="right: 6%; animation-delay: -1.4s">🕯️</div>
+        <div class="bat" style="top: 12%; animation-duration: 15s">🦇</div>
+      </div>
+      <div class="ui">
+        <button class="back" data-back>‹ Hall</button>
+        <h2>The Mirror Room 🪞</h2>
+        <p class="lead">
+          The mirror is covered in thick fog. Wipe it clean with your
+          flashlight.
+        </p>
+        <div class="mirror" id="mirror">
+          <div class="mbg">
+            <div id="shadow">
+              <svg viewBox="0 0 100 160">
+                <circle cx="50" cy="42" r="26" fill="#000" />
+                <path d="M8 160C8 100 28 78 50 78s42 22 42 82Z" fill="#000" />
+                <circle class="ey" cx="41" cy="40" r="3.2" fill="#ff2a2a" />
+                <circle class="ey" cx="59" cy="40" r="3.2" fill="#ff2a2a" />
+              </svg>
+            </div>
+            <div class="mtext">
+              <p>Don't trust what looks like you.</p>
+              <p>Follow my shadow into the cellar.</p>
+            </div>
+          </div>
+          <canvas id="mfog"></canvas>
+        </div>
+        <p class="sm" id="mirMsg"></p>
+      </div>
+    </section>
+
+    <!-- CELLAR: catch the thief -->
+    <section id="cel" class="screen">
+      <div class="dec d-cel">
+        <div class="chain" style="left: 12%"></div>
+        <div class="chain" style="left: 84%; animation-delay: -2s"></div>
+        <span class="fc" style="left: 8%; top: 44%">🔥</span
+        ><span class="fc" style="left: 88%; top: 46%; animation-delay: -1s"
+          >🔥</span
+        >
+        <div class="spider" style="left: 50%">
+          <i style="height: 60px"></i><span>🕷️</span>
+        </div>
+      </div>
+      <div class="ui">
+        <button class="back" data-back>‹ Hall</button>
+        <h2>The Cellar 🚪</h2>
+        <div class="bigdoor" id="bigdoor" style="display: none">
+          <div class="dl"></div>
+          <div class="dr"></div>
+          <div class="keyhole"></div>
+        </div>
+        <p class="lead" id="celLead">
+          The shadow ran into the cellar with the cake! It teleports around. Tap
+          it 5 times to catch it!
+        </p>
+        <div class="tiles" id="tiles"></div>
+        <div class="chase" id="chase">
+          <div class="thief" id="thief">
+            <svg viewBox="0 0 100 160">
+              <circle
+                cx="50"
+                cy="42"
+                r="26"
+                fill="#050505"
+                stroke="#222"
+                stroke-width="2"
+              />
+              <path d="M8 160C8 100 28 78 50 78s42 22 42 82Z" fill="#050505" />
+              <circle cx="41" cy="40" r="4" fill="#ff2a2a" />
+              <circle cx="59" cy="40" r="4" fill="#ff2a2a" /></svg
+            ><span class="tc">🎂</span>
+          </div>
+        </div>
+        <p class="sm" id="celMsg">Caught: 0 / 5</p>
+      </div>
+    </section>
+
+    <!-- ENDING -->
+    <section id="end" class="screen">
+      <div class="dec" id="endBg"></div>
+      <div class="ui nohud">
+        <div class="stg" id="stReveal">
+          <div class="revt" id="revT"></div>
+          <div class="reflW">
+            <div class="refl" id="refl">
+              <svg viewBox="0 0 100 160">
+                <circle cx="50" cy="42" r="26" fill="#000" />
+                <path d="M8 160C8 100 28 78 50 78s42 22 42 82Z" fill="#000" />
+                <circle cx="41" cy="40" r="3.4" fill="#ff2a2a" />
+                <circle cx="59" cy="40" r="3.4" fill="#ff2a2a" /></svg
+              ><span class="mini">🎂</span>
+            </div>
+            <div id="cakeBig">🎂</div>
+          </div>
+        </div>
+        <div class="stg" id="stParty">
+          <div class="partyT">PARTY TIME! 🥳</div>
+          <div class="pgs">
+            <span class="ghost">👻</span><span class="ghost">👻</span
+            ><span class="ghost">👻</span><span class="ghost">👻</span
+            ><span class="ghost">👻</span>
+          </div>
+          <p class="lead">The cake is back, and the ghosts are cheering!</p>
+        </div>
+        <div class="stg" id="stCert">
+          <div class="cert">
+            <div class="ct">🏆 CERTIFICATE OF EXCELLENCE 🏆</div>
+            <p>This is to certify that</p>
+            <div class="cn2">DETECTIVE ISHA</div>
+            <small>(also known as Stella)</small>
+            <p>
+              has bravely solved the mystery of the missing birthday cake and
+              caught the thief, who turned out to be herself.
+            </p>
+            <div class="rk">Rank: Detective of the Year 2026</div>
+            <div class="sg">Signed: Ali &nbsp;•&nbsp; 9 December 2026</div>
+            <div class="seal2">🏅</div>
+          </div>
+          <button class="go" id="certGo">Continue ▶</button>
+        </div>
+        <div class="stg" id="stWall"><div id="blood"></div></div>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        const $ = (s) => document.querySelector(s),
+          $$ = (s) => [...document.querySelectorAll(s)];
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+          rnd = (a, b) => a + Math.random() * (b - a);
+        const ROOMS = ["lib", "kit", "pia", "clk", "gra", "mir", "cel"];
+        const LET = ["R", "E", "V", "I", "V", "E"];
+        const CONNECT = [
+          "KITCHEN! Somebody left noodles cooking there 🍜",
+          "Under the bowl it says: Music calms the dead 🎹",
+          "The sheet music says: The ghost wakes at your name and your age 🕰️",
+          "The clock chimes and a hidden path opens... to the graveyard ⚰️",
+          "The last gravestone says: Look in the mirror 🪞",
+          "The glass cracks and a shadow slips away into the cellar, carrying something sweet... 🎂🚪",
+        ];
+        const HINTS = {
+          lib: "Move each coded letter ONE step back in the alphabet. L becomes K. Use the strip below!",
+          kit: "First water, then noodles, then spice. The bowl comes last.",
+          pia: "Watch which keys glow and copy the same order. Press Play it again to hear it once more.",
+          clk: "Isha has 4 letters and she is turning 19. Set the clock to 4:19.",
+          gra: "Years go up: 2016, then 2019, then 2022, then 2025.",
+          mir: "Move your flashlight all over the mirror to wipe away the fog.",
+          cel: "Tap the dark figure before it jumps away. You need 5 catches. It gets faster, so stay ready!",
+        };
+        const DK = {
+          title: 0.5,
+          storm: 0.4,
+          hall: 0.62,
+          lib: 0.55,
+          kit: 0.55,
+          pia: 0.58,
+          clk: 0.55,
+          gra: 0.55,
+          mir: 0.45,
+          cel: 0.62,
+          end: 0.5,
+        };
+        let step = 0,
+          cur = "title",
+          roomT = null,
+          soundOn = true,
+          lightOn = true,
+          endBusy = false,
+          scaring = false;
+        const scared = {},
+          cg = { run: false, n: 0, iv: null };
+        const dk = $("#dark"),
+          curEl = $("#cur"),
+          hintBtn = $("#hintBtn"),
+          hintBox = $("#hintBox");
+
+        /* ---------- AUDIO ---------- */
+        let AC,
+          master,
+          mus,
+          musOn = false,
+          musT;
+        const A = () => AC && soundOn;
+        function initAudio() {
+          if (AC) return;
+          AC = new (window.AudioContext || window.webkitAudioContext)();
+          master = AC.createGain();
+          master.gain.value = 0.7;
+          master.connect(AC.destination);
+          mus = AC.createGain();
+          mus.gain.value = 1;
+          mus.connect(master);
+        }
+        function tone(f, t0, dur, type = "sine", vol = 0.1) {
+          const o = AC.createOscillator(),
+            g = AC.createGain();
+          o.type = type;
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(vol, t0 + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          o.connect(g);
+          g.connect(master);
+          o.start(t0);
+          o.stop(t0 + dur + 0.05);
+        }
+        function nz(sec, type, freq, q, vol, att, curve) {
+          const t = AC.currentTime,
+            len = Math.floor(AC.sampleRate * sec),
+            b = AC.createBuffer(1, len, AC.sampleRate),
+            d = b.getChannelData(0);
+          for (let i = 0; i < len; i++)
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, curve);
+          const s = AC.createBufferSource();
+          s.buffer = b;
+          const f = AC.createBiquadFilter();
+          f.type = type;
+          f.frequency.value = freq;
+          f.Q.value = q;
+          const g = AC.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(vol, t + att);
+          g.gain.linearRampToValueAtTime(0.0001, t + sec);
+          s.connect(f);
+          f.connect(g);
+          g.connect(master);
+          s.start(t);
+        }
+        /* creepy music box lullaby */
+        const MEL = [
+          [659.25, 1],
+          [523.25, 1],
+          [440, 1],
+          [493.88, 2],
+          [415.3, 1],
+          [440, 1],
+          [523.25, 1],
+          [659.25, 1],
+          [587.33, 2],
+          [493.88, 1],
+          [523.25, 1],
+          [659.25, 1],
+          [880, 1],
+          [830.61, 2],
+          [659.25, 1],
+          [698.46, 1],
+          [587.33, 1],
+          [493.88, 1],
+          [440, 3],
+        ];
+        const BASS = [110, 110, 110, 82.41, 110, 110, 87.31, 110];
+        function mbox(f, t, len, vol) {
+          const det = 1 + rnd(-0.007, 0.007);
+          [
+            [1, 1],
+            [2, 0.35],
+            [3.01, 0.18],
+          ].forEach(([m, v]) => {
+            const o = AC.createOscillator(),
+              g = AC.createGain();
+            o.type = "sine";
+            o.frequency.value = f * m * det;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(vol * v, t + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+            o.connect(g);
+            g.connect(mus);
+            o.start(t);
+            o.stop(t + len + 0.05);
+          });
+        }
+        function startMusic() {
+          if (musOn || !AC) return;
+          musOn = true;
+          const beat = 0.8;
+          (function loop() {
+            if (!musOn) return;
+            const t0 = AC.currentTime + 0.1;
+            let b = 0;
+            MEL.forEach(([f, l]) => {
+              const ff = Math.random() < 0.06 ? f * Math.pow(2, 1 / 12) : f;
+              mbox(ff, t0 + b * beat, Math.max(1.6, l * beat * 1.7), 0.11);
+              b += l;
+            });
+            BASS.forEach((f, i) => {
+              mbox(f, t0 + i * 3 * beat, 3 * beat, 0.09);
+              mbox(f * 2, t0 + i * 3 * beat + beat * 1.5, beat * 1.5, 0.045);
+            });
+            musT = setTimeout(loop, 24 * beat * 1000 - 80);
+          })();
+        }
+        const sfx = {
+          click() {
+            if (!A()) return;
+            tone(700, AC.currentTime, 0.06, "sine", 0.06);
+          },
+          tk() {
+            if (!A()) return;
+            tone(1100, AC.currentTime, 0.03, "square", 0.02);
+          },
+          ok() {
+            if (!A()) return;
+            const t = AC.currentTime;
+            [784, 988, 1175, 1568].forEach((f, i) =>
+              tone(f, t + i * 0.08, 0.3, "triangle", 0.09),
+            );
+          },
+          bad() {
+            if (!A()) return;
+            const t = AC.currentTime;
+            tone(150, t, 0.25, "sawtooth", 0.1);
+            tone(110, t + 0.12, 0.3, "sawtooth", 0.1);
+          },
+          note(i) {
+            if (!A()) return;
+            const f = [261.63, 293.66, 329.63, 392][i],
+              t = AC.currentTime;
+            tone(f, t, 1.3, "triangle", 0.2);
+            tone(f * 2, t, 0.7, "sine", 0.06);
+          },
+          bell(good) {
+            if (!A()) return;
+            const t = AC.currentTime;
+            if (good) {
+              tone(330, t, 2.2, "sine", 0.2);
+              tone(792, t, 1.2, "sine", 0.08);
+              tone(1320, t, 0.6, "sine", 0.04);
+            } else {
+              tone(120, t, 0.5, "square", 0.1);
+            }
+          },
+          thunder() {
+            if (!A()) return;
+            nz(2.6, "lowpass", 240, 0.7, 0.6, 0.08, 1.4);
+          },
+          slam() {
+            if (!A()) return;
+            nz(0.5, "lowpass", 400, 0.7, 0.8, 0.004, 2.2);
+            this.heart();
+          },
+          creak() {
+            if (!A()) return;
+            const t = AC.currentTime,
+              o = AC.createOscillator(),
+              g = AC.createGain(),
+              f = AC.createBiquadFilter();
+            o.type = "sawtooth";
+            o.frequency.setValueAtTime(140, t);
+            o.frequency.linearRampToValueAtTime(95, t + 0.5);
+            o.frequency.linearRampToValueAtTime(170, t + 1);
+            f.type = "bandpass";
+            f.frequency.setValueAtTime(500, t);
+            f.frequency.linearRampToValueAtTime(1100, t + 1);
+            f.Q.value = 6;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.16, t + 0.2);
+            g.gain.linearRampToValueAtTime(0.0001, t + 1.05);
+            o.connect(f);
+            f.connect(g);
+            g.connect(master);
+            o.start(t);
+            o.stop(t + 1.1);
+          },
+          whisper() {
+            if (!A()) return;
+            nz(0.9, "bandpass", 1700, 4, 0.05, 0.25, 0.6);
+          },
+          scr() {
+            if (!A()) return;
+            nz(0.07, "bandpass", 2600, 1.4, 0.09, 0.006, 1);
+          },
+          drip() {
+            if (!A()) return;
+            const t = AC.currentTime,
+              o = AC.createOscillator(),
+              g = AC.createGain();
+            o.type = "sine";
+            o.frequency.setValueAtTime(1200, t);
+            o.frequency.exponentialRampToValueAtTime(400, t + 0.12);
+            g.gain.setValueAtTime(0.12, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+            o.connect(g);
+            g.connect(master);
+            o.start(t);
+            o.stop(t + 0.16);
+          },
+          heart() {
+            if (!A()) return;
+            const t = AC.currentTime;
+            [0, 0.24].forEach((d) => {
+              const o = AC.createOscillator(),
+                g = AC.createGain();
+              o.type = "sine";
+              o.frequency.setValueAtTime(90, t + d);
+              o.frequency.exponentialRampToValueAtTime(38, t + d + 0.18);
+              g.gain.setValueAtTime(0.5, t + d);
+              g.gain.exponentialRampToValueAtTime(0.001, t + d + 0.22);
+              o.connect(g);
+              g.connect(master);
+              o.start(t + d);
+              o.stop(t + d + 0.25);
+            });
+          },
+          jingle() {
+            if (!A()) return;
+            const t = AC.currentTime;
+            [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) =>
+              tone(f, t + i * 0.12, 0.3, "triangle", 0.1),
+            );
+          },
+          scare(k) {
+            if (!A()) return;
+            const t = AC.currentTime;
+            const comp = AC.createDynamicsCompressor(),
+              out = AC.createGain();
+            out.gain.value = 1.2;
+            out.connect(comp);
+            comp.connect(AC.destination);
+            const sc =
+              {
+                ghost: 1,
+                ghost2: 1.2,
+                ghostHat: 1.1,
+                spider: 1.4,
+                lunge: 0.8,
+                hand: 0.7,
+              }[k] || 1;
+            const mk = (type, f0, f1, vol, dur) => {
+              const o = AC.createOscillator(),
+                g = AC.createGain();
+              o.type = type;
+              o.frequency.setValueAtTime(f0 * sc, t);
+              o.frequency.exponentialRampToValueAtTime(f1 * sc, t + 0.15);
+              g.gain.setValueAtTime(vol, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+              o.connect(g);
+              g.connect(out);
+              o.start(t);
+              o.stop(t + dur + 0.05);
+            };
+            mk("sawtooth", 500, 1400, 0.28, 0.9);
+            mk("sawtooth", 530, 1450, 0.24, 0.9);
+            mk("square", 90, 200, 0.2, 0.7);
+            const len = Math.floor(AC.sampleRate * 0.9),
+              b = AC.createBuffer(1, len, AC.sampleRate),
+              d = b.getChannelData(0);
+            for (let i = 0; i < len; i++)
+              d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.4);
+            const s = AC.createBufferSource();
+            s.buffer = b;
+            const bp = AC.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.value = 2000 * sc;
+            bp.Q.value = 0.7;
+            const ng = AC.createGain();
+            ng.gain.value = 0.6;
+            s.connect(bp);
+            bp.connect(ng);
+            ng.connect(out);
+            s.start(t);
+          },
+        };
+        $("#snd").onclick = () => {
+          soundOn = !soundOn;
+          $("#snd").textContent = soundOn ? "🔊" : "🔇";
+          if (mus) mus.gain.value = soundOn ? 1 : 0;
+        };
+        function ambient() {
+          (function amb() {
+            setTimeout(
+              () => {
+                if (lightOn) Math.random() < 0.5 ? sfx.creak() : sfx.whisper();
+                amb();
+              },
+              rnd(20000, 34000),
+            );
+          })();
+          (function storm() {
+            setTimeout(
+              () => {
+                if (lightOn) zap();
+                storm();
+              },
+              rnd(8000, 15000),
+            );
+          })();
+        }
+        function zap() {
+          const f = $("#flash");
+          f.classList.remove("zp");
+          void f.offsetWidth;
+          f.classList.add("zp");
+          setTimeout(() => sfx.thunder(), rnd(250, 700));
+        }
+
+        /* ---------- RAIN + PARTICLES ---------- */
+        const rc = $("#rain"),
+          rx = rc.getContext("2d");
+        let RW, RH;
+        const drops = [];
+        for (let i = 0; i < 140; i++)
+          drops.push({ x: rnd(0, 1), y: rnd(0, 1), s: rnd(0.6, 1.2) });
+        function rrs() {
+          RW = rc.width = innerWidth;
+          RH = rc.height = innerHeight;
+        }
+        addEventListener("resize", rrs);
+        rrs();
+        (function rl() {
+          rx.clearRect(0, 0, RW, RH);
+          if (document.body.classList.contains("rain")) {
+            rx.strokeStyle = "rgba(170,190,255,.45)";
+            rx.lineWidth = 1.2;
+            rx.beginPath();
+            for (const d of drops) {
+              const x = d.x * RW,
+                y = d.y * RH;
+              rx.moveTo(x, y);
+              rx.lineTo(x - 4, y + 16 * d.s);
+              d.y += 0.022 * d.s;
+              d.x -= 0.002;
+              if (d.y > 1) {
+                d.y = -0.05;
+                d.x = rnd(0, 1.1);
+              }
+            }
+            rx.stroke();
+          }
+          requestAnimationFrame(rl);
+        })();
+        const cv = $("#fx"),
+          cx = cv.getContext("2d");
+        let W, H;
+        function rs() {
+          const D = Math.min(devicePixelRatio || 1, 2);
+          W = innerWidth;
+          H = innerHeight;
+          cv.width = W * D;
+          cv.height = H * D;
+          cx.setTransform(D, 0, 0, D, 0, 0);
+        }
+        addEventListener("resize", rs);
+        rs();
+        const P = [];
+        const CC = () =>
+          `hsl(${[330, 45, 190, 140, 280][(Math.random() * 5) | 0]},90%,70%)`;
+        function confetti(n) {
+          for (let i = 0; i < n; i++)
+            P.push({
+              t: "c",
+              x: rnd(0, W),
+              y: rnd(-H * 0.4, -10),
+              vx: rnd(-1.2, 1.2),
+              vy: rnd(2, 5),
+              r: rnd(4, 7),
+              a: rnd(0, 6),
+              va: rnd(-0.2, 0.2),
+              c: CC(),
+            });
+        }
+        function burst(x, y, n = 40, sp = 4, col) {
+          const h = rnd(20, 60);
+          for (let i = 0; i < n; i++) {
+            const a = rnd(0, 6.283),
+              s = rnd(sp * 0.25, sp);
+            P.push({
+              t: "f",
+              x,
+              y,
+              vx: Math.cos(a) * s,
+              vy: Math.sin(a) * s,
+              r: rnd(1.6, 3),
+              life: 1,
+              c: col || `hsl(${(h + rnd(-20, 20)) | 0},95%,70%)`,
+            });
+          }
+        }
+        (function loop() {
+          cx.clearRect(0, 0, W, H);
+          for (let i = P.length - 1; i >= 0; i--) {
+            const p = P[i];
+            if (p.t === "f") {
+              p.vy += 0.04;
+              p.vx *= 0.985;
+              p.vy *= 0.985;
+              p.x += p.vx;
+              p.y += p.vy;
+              p.life -= 0.014;
+              cx.globalAlpha = Math.max(p.life, 0);
+              cx.fillStyle = p.c;
+              cx.beginPath();
+              cx.arc(p.x, p.y, p.r, 0, 6.283);
+              cx.fill();
+              if (p.life <= 0) P.splice(i, 1);
+            } else {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.a += p.va;
+              cx.save();
+              cx.translate(p.x, p.y);
+              cx.rotate(p.a);
+              cx.fillStyle = p.c;
+              cx.globalAlpha = 1;
+              cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+              cx.restore();
+              if (p.y > H + 20) P.splice(i, 1);
+            }
+          }
+          cx.globalAlpha = 1;
+          requestAnimationFrame(loop);
+        })();
+
+        /* ---------- FLASHLIGHT CURSOR ---------- */
+        let mx = innerWidth / 2,
+          my = innerHeight / 2,
+          fx = mx,
+          fy = my,
+          dimUntil = 0;
+        addEventListener(
+          "pointermove",
+          (e) => {
+            mx = e.clientX;
+            my = e.clientY;
+            curEl.classList.add("seen");
+          },
+          { passive: true },
+        );
+        addEventListener(
+          "pointerdown",
+          (e) => {
+            mx = e.clientX;
+            my = e.clientY;
+            curEl.classList.add("seen");
+          },
+          { passive: true },
+        );
+        (function lt(t) {
+          fx += (mx - fx) * 0.18;
+          fy += (my - fy) * 0.18;
+          const r = 150 + Math.sin(t / 230) * 5 + (t < dimUntil ? -70 : 0);
+          dk.style.setProperty("--fx", fx + "px");
+          dk.style.setProperty("--fy", fy + "px");
+          dk.style.setProperty("--fr", r + "px");
+          curEl.style.transform = `translate(${mx - 14}px,${my - 14}px) rotate(-25deg)`;
+          requestAnimationFrame(lt);
+        })(0);
+        (function dim() {
+          setTimeout(
+            () => {
+              dimUntil = performance.now() + 170;
+              dim();
+            },
+            rnd(6000, 12000),
+          );
+        })();
+
+        /* ---------- HELPERS ---------- */
+        function toast(t) {
+          const el = $("#toast");
+          el.textContent = t;
+          el.classList.add("show");
+          clearTimeout(toast.t);
+          toast.t = setTimeout(() => el.classList.remove("show"), 2800);
+        }
+        function shake(el) {
+          el.classList.remove("shk2");
+          void el.offsetWidth;
+          el.classList.add("shk2");
+        }
+        function show(id) {
+          $$(".screen").forEach((s) => s.classList.remove("on"));
+          $("#" + id).classList.add("on");
+          cur = id;
+          document.body.classList.toggle(
+            "play",
+            id === "hall" || ROOMS.includes(id),
+          );
+          document.body.classList.toggle(
+            "rain",
+            id === "title" || id === "storm",
+          );
+          dk.style.setProperty("--dk", DK[id] !== undefined ? DK[id] : 0.55);
+          if (id !== "cel") {
+            cg.run = false;
+            clearInterval(cg.iv);
+          }
+          clearTimeout(roomT);
+          hintBtn.classList.remove("show");
+          hintBox.classList.remove("show");
+          if (ROOMS.includes(id))
+            roomT = setTimeout(() => hintBtn.classList.add("show"), 20000);
+        }
+        hintBtn.onclick = () => {
+          hintBox.textContent = HINTS[cur] || "";
+          hintBox.classList.add("show");
+          sfx.whisper();
+          clearTimeout(hintBtn.t);
+          hintBtn.t = setTimeout(() => hintBox.classList.remove("show"), 9000);
+        };
+        async function typeInto(el, text, speed) {
+          for (const ch of Array.from(text)) {
+            el.textContent += ch;
+            if (ch !== " ") sfx.tk();
+            await sleep(speed);
+          }
+        }
+
+        /* ---------- JUMPSCARES ---------- */
+        function ghostSVG(fill, hat) {
+          return `<svg viewBox="0 -24 200 264">${hat ? '<path d="M70 30L100 -18 130 30Z" fill="#ff5fa8" stroke="#000" stroke-width="4"/><circle cx="100" cy="-18" r="9" fill="#ffe066"/>' : ""}<path d="M100 20C150 20 180 58 180 108V225L156 205L132 225L108 205L84 225L60 205L36 225L20 205V108C20 58 50 20 100 20Z" fill="${fill}" stroke="#000" stroke-width="4"/><ellipse cx="68" cy="98" rx="22" ry="30" fill="#000"/><ellipse cx="132" cy="98" rx="22" ry="30" fill="#000"/><circle cx="70" cy="102" r="6" fill="#ff2a2a"/><circle cx="130" cy="102" r="6" fill="#ff2a2a"/><path d="M62 158C80 140 120 140 138 158 134 206 66 206 62 158Z" fill="#000"/></svg>`;
+        }
+        const FACES = {
+          ghost: ghostSVG("#f3f1ff", false),
+          ghost2: ghostSVG("#bfe0ff", false),
+          ghostHat: ghostSVG("#f3f1ff", true),
+          spider: `<svg viewBox="0 0 200 200"><g stroke="#111" stroke-width="9" stroke-linecap="round" fill="none"><path d="M70 100L20 60L10 20"/><path d="M70 110L12 100L2 140"/><path d="M72 124L22 160L18 196"/><path d="M80 134L50 180"/><path d="M130 100L180 60L190 20"/><path d="M130 110L188 100L198 140"/><path d="M128 124L178 160L182 196"/><path d="M120 134L150 180"/></g><ellipse cx="100" cy="115" rx="44" ry="52" fill="#1b1b24" stroke="#000" stroke-width="4"/><circle cx="100" cy="72" r="26" fill="#22222e" stroke="#000" stroke-width="4"/><circle cx="90" cy="68" r="6" fill="#ff2a2a"/><circle cx="110" cy="68" r="6" fill="#ff2a2a"/><circle cx="82" cy="80" r="3.5" fill="#ff2a2a"/><circle cx="118" cy="80" r="3.5" fill="#ff2a2a"/></svg>`,
+          lunge: `<svg viewBox="0 0 100 160"><circle cx="50" cy="42" r="26" fill="#050505" stroke="#333" stroke-width="2"/><path d="M8 160C8 100 28 78 50 78s42 22 42 82Z" fill="#050505"/><ellipse cx="41" cy="40" rx="5" ry="7" fill="#ff2a2a"/><ellipse cx="59" cy="40" rx="5" ry="7" fill="#ff2a2a"/><path d="M34 54Q50 78 66 54Q50 62 34 54Z" fill="#ff2a2a"/></svg>`,
+          hand: `<svg viewBox="0 0 120 170"><g fill="#6fa86b" stroke="#2f4f2f" stroke-width="3"><rect x="20" y="70" width="80" height="100" rx="20"/><rect x="14" y="20" width="16" height="70" rx="8" transform="rotate(-18 22 90)"/><rect x="36" y="6" width="16" height="80" rx="8"/><rect x="58" y="2" width="16" height="84" rx="8"/><rect x="80" y="10" width="16" height="76" rx="8" transform="rotate(12 88 90)"/><rect x="96" y="64" width="14" height="52" rx="7" transform="rotate(-50 100 70)"/></g></svg>`,
+        };
+        async function scare(kind) {
+          if (scaring) return;
+          scaring = true;
+          const js = $("#js");
+          $("#jsw").innerHTML = `<div class="jsi">${FACES[kind]}</div>`;
+          js.className = "on" + (kind === "hand" ? " rise" : "");
+          sfx.scare(kind);
+          if (navigator.vibrate) navigator.vibrate([120, 40, 160]);
+          await sleep(1050);
+          js.className = "";
+          scaring = false;
+        }
+
+        /* HUD slots */
+        const slots = $("#slots");
+        LET.forEach(() => {
+          const d = document.createElement("div");
+          d.className = "sl";
+          d.innerHTML = '<i class="fm"></i><u></u><b>?</b>';
+          slots.appendChild(d);
+        });
+        function lightSlot(i) {
+          const s = slots.children[i];
+          s.classList.add("lit");
+          s.querySelector("b").textContent = LET[i];
+        }
+        const setNext = (t) => {
+          $("#next").textContent = t;
+        };
+
+        /* doors */
+        function refreshDoors() {
+          $$(".door").forEach((d) => {
+            const i = +d.dataset.i;
+            d.classList.toggle("locked", i > step);
+            d.classList.toggle("now", i === step);
+            d.classList.toggle("done", i < step);
+          });
+        }
+        $$(".door").forEach(
+          (d) =>
+            (d.onclick = () => {
+              const i = +d.dataset.i;
+              sfx.click();
+              if (i === step) enter(i);
+              else if (i < step) toast("Already solved ✅");
+              else {
+                toast("Locked 🔒 Follow the clues in order");
+                shake(d);
+              }
+            }),
+        );
+        $$("[data-back]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              sfx.click();
+              show("hall");
+            }),
+        );
+        function enter(i) {
+          sfx.creak();
+          show(ROOMS[i]);
+          [initLib, initKit, initPia, initClk, initGra, initMir, initCel][i]();
+        }
+        refreshDoors();
+
+        /* clue card */
+        function clueCard(i) {
+          $("#cnum").textContent = `Clue ${i + 1} solved!`;
+          $("#clet").textContent = LET[i];
+          $("#ctxt").textContent = CONNECT[i];
+          $("#clue").classList.add("on");
+          $("#cgo").onclick = () => {
+            $("#clue").classList.remove("on");
+            sfx.click();
+            show("hall");
+            if (!scared.hall) {
+              scared.hall = 1;
+              setTimeout(() => scare("ghostHat"), 900);
+            }
+          };
+        }
+        function solved(i) {
+          sfx.ok();
+          burst(innerWidth / 2, innerHeight / 2, 60, 5);
+          clearTimeout(roomT);
+          hintBtn.classList.remove("show");
+          hintBox.classList.remove("show");
+          if (i < 6) {
+            lightSlot(i);
+            step = i + 1;
+            refreshDoors();
+            setNext("Next: " + CONNECT[i]);
+          }
+          setTimeout(
+            () => {
+              if (i < 6) clueCard(i);
+              else finalSeq();
+            },
+            i === 6 ? 1400 : 1500,
+          );
+        }
+
+        /* ---------- 1 LIBRARY ---------- */
+        (() => {
+          const d = $("#dust");
+          for (let i = 0; i < 16; i++) {
+            const e = document.createElement("i");
+            e.style.cssText = `left:${rnd(0, 100)}%;top:${rnd(20, 100)}%;animation-delay:${-rnd(0, 6)}s;animation-duration:${rnd(5, 9)}s`;
+            d.appendChild(e);
+          }
+          const c = $("#coded");
+          "LJUDIFO".split("").forEach((ch, i) => {
+            const s = document.createElement("span");
+            s.textContent = ch;
+            s.style.animationDelay = -i * 0.7 + "s";
+            c.appendChild(s);
+          });
+          const a = $("#alpha");
+          for (let k = 0; k < 26; k++) {
+            const code = String.fromCharCode(65 + k),
+              real = String.fromCharCode(65 + ((k + 25) % 26));
+            const s = document.createElement("span");
+            s.innerHTML = `<b>${code}</b><i>${real}</i>`;
+            a.appendChild(s);
+          }
+        })();
+        function initLib() {
+          $("#libIn").value = "";
+          setTimeout(() => {
+            if (cur === "lib" && !scared.lib) {
+              scared.lib = 1;
+              scare("ghost");
+            }
+          }, 1500);
+        }
+        function checkLib() {
+          if ($("#libIn").value.trim().toUpperCase() === "KITCHEN") {
+            solved(0);
+          } else {
+            sfx.bad();
+            shake($("#libIn"));
+            toast("Hmm, that is not it. Try again 🤔");
+          }
+        }
+        $("#libGo").onclick = checkLib;
+        $("#libIn").onkeydown = (e) => {
+          if (e.key === "Enter") checkLib();
+        };
+
+        /* ---------- 2 KITCHEN ---------- */
+        const KSTEPS = [
+          "Boil the water 💧",
+          "Add the noodles 🍜",
+          "Sprinkle the spice 🌶️",
+          "Pour into the bowl 🥣",
+        ];
+        let kSeq = [];
+        function initKit() {
+          kSeq = [];
+          $("#bowl").classList.remove("on");
+          const box = $("#steps");
+          box.innerHTML = "";
+          box.style.display = "grid";
+          [2, 0, 3, 1].forEach((idx) => {
+            const b = document.createElement("button");
+            b.className = "st";
+            b.textContent = KSTEPS[idx];
+            b.onclick = () => {
+              if (b.classList.contains("sel")) return;
+              sfx.click();
+              if (idx === kSeq.length) {
+                kSeq.push(idx);
+                b.classList.add("sel");
+                const nb = document.createElement("span");
+                nb.className = "nb";
+                nb.textContent = kSeq.length;
+                b.appendChild(nb);
+                if (kSeq.length === 4) {
+                  box.style.display = "none";
+                  $("#bowl").classList.add("on");
+                  if (!scared.kit) {
+                    scared.kit = 1;
+                    scare("spider");
+                  }
+                  solved(1);
+                }
+              } else {
+                sfx.bad();
+                shake(box);
+                kSeq = [];
+                $$("#steps .st").forEach((x) => {
+                  x.classList.remove("sel");
+                  const n = x.querySelector(".nb");
+                  if (n) n.remove();
+                });
+                toast("Wrong order! Start again 🍜");
+              }
+            };
+            box.appendChild(b);
+          });
+        }
+
+        /* ---------- 3 PIANO ---------- */
+        const PAT = [0, 2, 1, 3],
+          KC = ["#ff5fa8", "#ffd36b", "#7df0c0", "#7db7ff"];
+        let pidx = 0,
+          pbusy = false,
+          piaOn = false;
+        (() => {
+          const k = $("#keys");
+          KC.forEach((c, i) => {
+            const b = document.createElement("button");
+            b.className = "key";
+            b.style.setProperty("--c", c);
+            b.textContent = ["C", "D", "E", "G"][i];
+            b.onclick = () => {
+              if (pbusy || !piaOn) return;
+              litKey(i);
+              if (i === PAT[pidx]) {
+                pidx++;
+                if (pidx === PAT.length) {
+                  piaOn = false;
+                  $("#piaMsg").textContent = "The ghost song is complete! 👻";
+                  rainbowKeys();
+                  if (!scared.pia) {
+                    scared.pia = 1;
+                    scare("ghost2");
+                  }
+                  solved(2);
+                }
+              } else {
+                sfx.bad();
+                shake(k);
+                pidx = 0;
+                $("#piaMsg").textContent = "Oops! Listen again...";
+                if (!scared.pia) {
+                  scared.pia = 1;
+                  scare("ghost2");
+                }
+                setTimeout(playPattern, 1300);
+              }
+            };
+            k.appendChild(b);
+          });
+        })();
+        function litKey(i) {
+          const b = $("#keys").children[i];
+          b.classList.add("lit");
+          sfx.note(i);
+          setTimeout(() => b.classList.remove("lit"), 380);
+        }
+        async function playPattern() {
+          if (pbusy || cur !== "pia") return;
+          pbusy = true;
+          piaOn = false;
+          $("#piaMsg").textContent = "Listen... 👂";
+          for (const k of PAT) {
+            await sleep(450);
+            litKey(k);
+            await sleep(450);
+          }
+          pbusy = false;
+          piaOn = true;
+          pidx = 0;
+          $("#piaMsg").textContent = "Your turn! 🎹";
+        }
+        function rainbowKeys() {
+          [0, 1, 2, 3, 3, 2, 1, 0].forEach((k, i) =>
+            setTimeout(() => litKey(k), i * 160),
+          );
+        }
+        function initPia() {
+          const d = $("#piaDec");
+          if (!d.querySelector(".nt")) {
+            for (let i = 0; i < 8; i++) {
+              const n = document.createElement("span");
+              n.className = "nt";
+              n.textContent = ["♪", "♫", "♩"][i % 3];
+              n.style.cssText = `left:${rnd(5, 90)}%;animation-delay:${-rnd(0, 5)}s;animation-duration:${rnd(4, 7)}s`;
+              d.appendChild(n);
+            }
+          }
+          pidx = 0;
+          pbusy = false;
+          piaOn = false;
+          $("#piaMsg").textContent = "";
+          setTimeout(playPattern, 800);
+        }
+        $("#replay").onclick = () => {
+          if (!pbusy) playPattern();
+        };
+
+        /* ---------- 4 CLOCK ---------- */
+        let hh = 12,
+          mm = 0;
+        (() => {
+          const t = $("#ticks");
+          for (let i = 0; i < 12; i++) {
+            const l = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "line",
+            );
+            l.setAttribute("x1", 100);
+            l.setAttribute("y1", 14);
+            l.setAttribute("x2", 100);
+            l.setAttribute("y2", 22);
+            l.setAttribute("transform", `rotate(${i * 30} 100 100)`);
+            t.appendChild(l);
+          }
+        })();
+        function drawClock() {
+          $("#hH").setAttribute(
+            "transform",
+            `rotate(${(hh % 12) * 30 + mm * 0.5} 100 100)`,
+          );
+          $("#hM").setAttribute("transform", `rotate(${mm * 6} 100 100)`);
+          $("#digi").textContent = `${hh}:${String(mm).padStart(2, "0")}`;
+        }
+        function initClk() {
+          hh = 12;
+          mm = 0;
+          drawClock();
+        }
+        $$("[data-h]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              hh = ((hh - 1 + +b.dataset.h + 12) % 12) + 1;
+              sfx.click();
+              drawClock();
+            }),
+        );
+        $$("[data-m]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              mm = (mm + +b.dataset.m + 60) % 60;
+              sfx.click();
+              drawClock();
+            }),
+        );
+        $("#ring").onclick = () => {
+          if (hh === 4 && mm === 19) {
+            sfx.bell(true);
+            let n = 0;
+            const iv = setInterval(() => {
+              sfx.bell(true);
+              if (++n >= 3) clearInterval(iv);
+            }, 900);
+            toast("DONG! DONG! DONG! DONG! 🔔");
+            solved(3);
+          } else {
+            sfx.bell(false);
+            shake($("#clock"));
+            toast("Nothing happens... check the clue again 🕰️");
+          }
+        };
+
+        /* ---------- 5 GRAVEYARD ---------- */
+        const GV = [
+          { y: 2016, t: "Slow Revive" },
+          { y: 2019, t: "Cold Noodles" },
+          { y: 2022, t: "Lag" },
+          { y: 2025, t: "Boring Days" },
+        ];
+        let gSeq = [];
+        function initGra() {
+          gSeq = [];
+          $("#graMsg").textContent = "";
+          const box = $("#graves");
+          box.innerHTML = "";
+          [2, 0, 3, 1].forEach((idx) => {
+            const g = document.createElement("button");
+            g.className = "gv";
+            g.innerHTML = `<b>R.I.P.</b>${GV[idx].t}<br><b>${GV[idx].y}</b>`;
+            g.onclick = () => {
+              if (g.classList.contains("sel")) return;
+              sfx.click();
+              if (idx === gSeq.length) {
+                gSeq.push(idx);
+                g.classList.add("sel");
+                if (gSeq.length === 4) {
+                  $("#graMsg").textContent =
+                    "The last gravestone cracks open... 👻";
+                  burst(innerWidth / 2, innerHeight / 2, 50, 4, "#7df0c0");
+                  if (!scared.gra) {
+                    scared.gra = 1;
+                    scare("hand");
+                  }
+                  solved(4);
+                }
+              } else {
+                sfx.bad();
+                shake(box);
+                gSeq = [];
+                $$("#graves .gv").forEach((x) => x.classList.remove("sel"));
+                toast("Wrong order! Oldest year first ⚰️");
+              }
+            };
+            box.appendChild(g);
+          });
+        }
+
+        /* ---------- 6 MIRROR ---------- */
+        const fog = $("#mfog"),
+          fc = fog.getContext("2d");
+        let fw = 1,
+          fh = 1,
+          cw = 16,
+          cols = 1,
+          rows = 1,
+          cells = new Uint8Array(1),
+          wipedN = 0,
+          mirDone = false;
+        function initMir() {
+          mirDone = false;
+          $("#mirMsg").textContent = "";
+          const r = $("#mirror").getBoundingClientRect();
+          fog.width = Math.max(10, Math.floor(r.width));
+          fog.height = Math.max(10, Math.floor(r.height));
+          fw = fog.width;
+          fh = fog.height;
+          fc.globalCompositeOperation = "source-over";
+          fc.clearRect(0, 0, fw, fh);
+          const g = fc.createLinearGradient(0, 0, 0, fh);
+          g.addColorStop(0, "rgba(215,225,240,.98)");
+          g.addColorStop(1, "rgba(170,185,205,.98)");
+          fc.fillStyle = g;
+          fc.fillRect(0, 0, fw, fh);
+          for (let i = 0; i < 140; i++) {
+            fc.fillStyle = `rgba(255,255,255,${rnd(0.05, 0.18)})`;
+            fc.beginPath();
+            fc.arc(rnd(0, fw), rnd(0, fh), rnd(6, 26), 0, 6.283);
+            fc.fill();
+          }
+          cols = Math.ceil(fw / cw);
+          rows = Math.ceil(fh / cw);
+          cells = new Uint8Array(cols * rows);
+          wipedN = 0;
+          fog.style.opacity = 1;
+          $("#shadow").style.transform = "translateX(0)";
+        }
+        function wipe(e) {
+          if (cur !== "mir" || mirDone) return;
+          const r = fog.getBoundingClientRect(),
+            x = (e.clientX - r.left) * (fw / r.width),
+            y = (e.clientY - r.top) * (fh / r.height);
+          if (x < -30 || y < -30 || x > fw + 30 || y > fh + 30) return;
+          fc.globalCompositeOperation = "destination-out";
+          fc.beginPath();
+          fc.arc(x, y, 30, 0, 6.283);
+          fc.fill();
+          const c0 = Math.max(0, Math.floor((x - 34) / cw)),
+            c1 = Math.min(cols - 1, Math.floor((x + 34) / cw)),
+            r0 = Math.max(0, Math.floor((y - 34) / cw)),
+            r1 = Math.min(rows - 1, Math.floor((y + 34) / cw));
+          for (let rr = r0; rr <= r1; rr++)
+            for (let c = c0; c <= c1; c++) {
+              if (
+                !cells[rr * cols + c] &&
+                Math.hypot(c * cw + cw / 2 - x, rr * cw + cw / 2 - y) < 34
+              ) {
+                cells[rr * cols + c] = 1;
+                wipedN++;
+              }
+            }
+          $("#shadow").style.transform = `translateX(${(fw / 2 - x) * 0.25}px)`;
+          if (wipedN / (cols * rows) >= 0.5) {
+            mirDone = true;
+            fog.style.opacity = 0;
+            $("#mirMsg").textContent = "The fog is gone... 😨";
+            if (!scared.mir) {
+              scared.mir = 1;
+              scare("lunge");
+            } else sfx.whisper();
+            solved(5);
+          }
+        }
+        fog.addEventListener("pointermove", wipe);
+        fog.addEventListener("pointerdown", wipe);
+
+        /* ---------- 7 CELLAR: CATCH THE THIEF ---------- */
+        function initCel() {
+          const door = $("#bigdoor");
+          door.style.display = "none";
+          door.classList.remove("open");
+          $("#celLead").textContent =
+            "The shadow ran into the cellar with the cake! It teleports around. Tap it 5 times to catch it!";
+          const t = $("#tiles");
+          t.innerHTML = "";
+          LET.forEach(() => {
+            const b = document.createElement("b");
+            b.textContent = "?";
+            t.appendChild(b);
+          });
+          $("#chase").style.display = "block";
+          $("#thief").style.display = "block";
+          cg.n = 0;
+          cg.run = true;
+          $("#celMsg").textContent = "Caught: 0 / 5";
+          placeThief(true);
+          scheduleThief();
+        }
+        function placeThief(first) {
+          const a = $("#chase"),
+            th = $("#thief"),
+            aw = a.clientWidth,
+            ah = a.clientHeight,
+            w = 70,
+            h = 100;
+          if (!first) {
+            const p = document.createElement("span");
+            p.className = "pf";
+            p.textContent = "💨";
+            p.style.left = th.offsetLeft + "px";
+            p.style.top = th.offsetTop + 20 + "px";
+            a.appendChild(p);
+            setTimeout(() => p.remove(), 600);
+          }
+          th.style.left = rnd(4, Math.max(5, aw - w - 4)) + "px";
+          th.style.top = rnd(4, Math.max(5, ah - h - 4)) + "px";
+          th.style.animation = "none";
+          void th.offsetWidth;
+          th.style.animation = "";
+        }
+        function scheduleThief() {
+          clearInterval(cg.iv);
+          const ms = Math.max(650, 1600 - cg.n * 240);
+          cg.iv = setInterval(() => {
+            if (cg.run && cur === "cel") {
+              placeThief(false);
+              sfx.whisper();
+            }
+          }, ms);
+        }
+        $("#thief").onpointerdown = (e) => {
+          e.stopPropagation();
+          if (!cg.run) return;
+          cg.n++;
+          const r = e.currentTarget.getBoundingClientRect();
+          burst(r.left + r.width / 2, r.top + r.height / 2, 36, 4, "#ff5a5a");
+          sfx.click();
+          sfx.heart();
+          $("#celMsg").textContent = `Caught: ${cg.n} / 5`;
+          if (cg.n >= 5) {
+            celWin();
+            return;
+          }
+          toast(
+            [
+              "Got it! It is quick... 👻",
+              "Again! It is getting faster!",
+              "Halfway there! 💪",
+              "One more catch! 😈",
+            ][cg.n - 1] || "Gotcha!",
+          );
+          placeThief(false);
+          scheduleThief();
+        };
+        async function celWin() {
+          cg.run = false;
+          clearInterval(cg.iv);
+          $("#thief").style.display = "none";
+          $("#chase").style.display = "none";
+          $("#celMsg").textContent = "Gotcha! The shadow is frozen! 🧊";
+          sfx.slam();
+          await sleep(800);
+          $("#celLead").textContent = "Your six letters shout the magic word!";
+          const tl = $("#tiles").children;
+          for (let i = 0; i < 6; i++) {
+            tl[i].textContent = LET[i];
+            tl[i].classList.add("on");
+            sfx.tk();
+            await sleep(300);
+          }
+          toast("REVIVE! The lock breaks 🔓");
+          const d = $("#bigdoor");
+          d.style.display = "flex";
+          void d.offsetWidth;
+          d.classList.add("open");
+          sfx.creak();
+          solved(6);
+        }
+
+        /* ---------- ENDING ---------- */
+        function setStage(n) {
+          $$("#end .stg").forEach((s) => s.classList.remove("on"));
+          $("#" + n).classList.add("on");
+          const e = $("#end");
+          e.classList.remove("sReveal", "sParty", "sCert", "sWall");
+          e.classList.add(
+            {
+              stReveal: "sReveal",
+              stParty: "sParty",
+              stCert: "sCert",
+              stWall: "sWall",
+            }[n],
+          );
+        }
+        function balloon() {
+          const b = document.createElement("span");
+          b.className = "bln";
+          b.textContent = ["🎈", "🎈", "🎁", "🎉"][(Math.random() * 4) | 0];
+          b.style.left = rnd(2, 92) + "%";
+          b.style.animationDuration = rnd(6, 9) + "s";
+          if (b.textContent === "🎈")
+            b.style.filter = `hue-rotate(${rnd(0, 360) | 0}deg)`;
+          b.onanimationend = () => b.remove();
+          document.body.appendChild(b);
+        }
+        async function finalSeq() {
+          if (endBusy) return;
+          endBusy = true;
+          show("end");
+          setStage("stReveal");
+          dk.style.setProperty("--dk", ".5");
+          lightOn = false;
+          document.body.classList.add("shk");
+          sfx.slam();
+          sfx.thunder();
+          zap();
+          await sleep(900);
+          document.body.classList.remove("shk");
+          const t = $("#revT"),
+            refl = $("#refl"),
+            big = $("#cakeBig");
+          t.textContent = "";
+          t.classList.remove("big");
+          big.classList.remove("show");
+          refl.className = "refl";
+          await typeInto(t, "The cellar door flies open... 🚪", 40);
+          await sleep(600);
+          refl.classList.add("go");
+          sfx.creak();
+          await sleep(2600);
+          refl.className = "refl go2";
+          t.textContent = "";
+          await typeInto(
+            t,
+            "A dark figure is holding the birthday cake...",
+            34,
+          );
+          await sleep(1000);
+          t.textContent = "";
+          await typeInto(t, "THE THIEF IS...", 80);
+          sfx.heart();
+          await sleep(1700);
+          t.textContent = "YOUR OWN REFLECTION! 😱";
+          t.classList.add("big");
+          sfx.thunder();
+          zap();
+          await sleep(2200);
+          refl.className = "refl poof";
+          sfx.whisper();
+          burst(innerWidth / 2, innerHeight * 0.5, 70, 5, "#ff5a5a");
+          await sleep(900);
+          big.classList.add("show");
+          sfx.ok();
+          t.classList.remove("big");
+          t.textContent = "";
+          await typeInto(t, "The cake is back! 🎂", 50);
+          await sleep(1800);
+          setStage("stParty");
+          dk.style.setProperty("--dk", "0");
+          document.body.classList.remove("rain");
+          sfx.jingle();
+          confetti(240);
+          const bi = setInterval(balloon, 380);
+          await sleep(6500);
+          clearInterval(bi);
+          setStage("stCert");
+          sfx.ok();
+          confetti(140);
+        }
+        $("#certGo").onclick = () => {
+          sfx.click();
+          setStage("stWall");
+          dk.style.setProperty("--dk", ".72");
+          bloodWrite();
+        };
+        function addDrip(c, long) {
+          const d = document.createElement("i");
+          d.className = "drip";
+          const len = long ? rnd(50, 110) : rnd(12, 46),
+            dur = long ? rnd(3, 5.5) : rnd(2, 4.2);
+          d.style.cssText = `--len:${len}px;left:${rnd(30, 70)}%;animation-duration:${dur}s;width:${rnd(2.5, 4)}px`;
+          c.appendChild(d);
+          setTimeout(() => sfx.drip(), dur * 600);
+        }
+        async function bloodWrite() {
+          const box = $("#blood");
+          box.innerHTML = "";
+          const LINES = [
+            "Case closed, Detective Isha! 🕵️",
+            "You solved all 7 clues and discovered the cake thief was... your own reflection. Honestly, same thing.",
+            "Now go celebrate like the detective you are.",
+            "A......",
+          ];
+          const hb = setInterval(() => sfx.heart(), 1100);
+          await sleep(900);
+          for (let li = 0; li < LINES.length; li++) {
+            const p = document.createElement("p");
+            p.className = "bl" + (li === 3 ? " lastl" : "");
+            box.appendChild(p);
+            const words = LINES[li].split(" ");
+            for (let wi = 0; wi < words.length; wi++) {
+              const w = document.createElement("span");
+              w.className = "wd";
+              p.appendChild(w);
+              if (wi < words.length - 1)
+                p.appendChild(document.createTextNode(" "));
+              for (const chr of Array.from(words[wi])) {
+                const c = document.createElement("span");
+                c.className = "ch";
+                c.textContent = chr;
+                w.appendChild(c);
+                void c.offsetWidth;
+                c.classList.add("in");
+                sfx.scr();
+                if (Math.random() < (li === 3 ? 0.9 : 0.3))
+                  addDrip(c, li === 3);
+                await sleep(li === 3 ? 280 : 68);
+              }
+            }
+            await sleep(800);
+          }
+          clearInterval(hb);
+          const dots = [...box.querySelectorAll(".lastl .ch")].slice(1);
+          dots.forEach((c, i) =>
+            setTimeout(
+              () => {
+                const r = c.getBoundingClientRect(),
+                  d = document.createElement("i");
+                d.className = "fd";
+                d.style.cssText = `left:${r.left + r.width / 2}px;top:${r.bottom + 4}px;--fy:${Math.max(60, innerHeight - r.bottom - 30)}px;animation-delay:${i * 0.05}s`;
+                d.onanimationend = () => d.remove();
+                document.body.appendChild(d);
+                setTimeout(() => sfx.drip(), 900);
+              },
+              i * 380 + 1200,
+            ),
+          );
+          setTimeout(() => {
+            $("#again").style.display = "block";
+          }, 4500);
+        }
+        $("#again").onclick = () => location.reload();
+
+        /* ---------- START ---------- */
+        $("#enter").onclick = async () => {
+          initAudio();
+          startMusic();
+          document.body.classList.add("sndon");
+          ambient();
+          sfx.creak();
+          sfx.thunder();
+          zap();
+          show("storm");
+          const box = $("#stTxt");
+          box.innerHTML = "";
+          const lines = [
+            "Detective Isha... 🕵️",
+            "The birthday cake has vanished from the old mansion.",
+            "7 clues. 1 culprit.",
+            "Use your flashlight, find the clues, and follow them one by one.",
+          ];
+          for (const l of lines) {
+            const p = document.createElement("p");
+            box.appendChild(p);
+            await typeInto(p, l, 34);
+            await sleep(500);
+          }
+          $("#gate").style.display = "block";
+        };
+        $("#gate").onclick = () => {
+          sfx.creak();
+          sfx.click();
+          show("hall");
+          toast("Start with the Library 📚");
+        };
+      })();
+    </script>
+  </body>
+</html>
